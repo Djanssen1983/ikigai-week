@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikigai reflection</title>
+<meta name="claude:search" content="A seven-day guided reflection on the Japanese concept of ikigai, what makes life worth living. Each day opens with a pause and an emotion check-in, then questions on where you are now, small joys and values, the four circles, the rooms of life, hard seasons and change, and ends with a printable action plan. A calm indigo and vermilion design with a week path and a four-circle diagram that fills as you answer. Also known as an ikigai journal, purpose workbook or life coaching worksheet.">
+<meta name="description" content="A seven-day guided reflection on ikigai, the Japanese idea of what makes life worth living. Ends with a printable plan.">
+<meta property="og:title" content="Seven days toward your ikigai">
+<meta property="og:description" content="A guided week of reflection on what makes your life worth living. Private, self-paced, ending in a plan you can act on.">
+<meta name="theme-color" content="#22397a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23cf3f28' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%2322397a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1528);--soft:light-dark(#eef1f8,#18213a);--ink:light-dark(#1a2140,#eceff7);--mute:light-dark(#555d78,#a9b0c6);--ai:light-dark(#22397a,#8fa6e8);--shu:light-dark(#cf3f28,#ff7a5c);--line:light-dark(#d6dcea,#2a3556);--c1:#d64933;--c2:#2b4c9b;--c3:#c8962e;--c4:#7a4e8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho",Georgia,serif;line-height:1.1;margin:0 0 .5em;color:var(--ink)}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,.btn{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;padding:10px 22px;border:1.5px solid var(--ai);background:transparent;color:var(--ai);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.pri,.btn.pri{background:var(--ai);color:var(--bg)}
+button[aria-pressed=true]{background:var(--ai);color:var(--bg)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+@media print{#hero,#nav,footer,main .stage>:not(#pt){display:none!important}main.band{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pt h3{break-after:avoid}.pt .plan>div,.pt .cc,.pt .rm,.pt .wh>div{break-inside:avoid}.pt .brk{break-before:page;border:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--soft)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kanji{font-family:"Shippori Mincho",serif;font-size:clamp(20px,3vw,26px);color:var(--shu);margin-bottom:6px;letter-spacing:.08em}
+#hero h1{font-size:clamp(36px,6vw,54px);font-weight:800}
+#hero .lede{font-size:clamp(17px,2vw,19px);color:var(--mute)}
+#venn{width:100%;max-width:440px;justify-self:center;display:block}
+#venn text{font-family:"Zen Kaku Gothic New",sans-serif}
+.prog{font-size:15px;color:var(--mute);margin-top:14px}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#venn{max-width:340px}}
+</style>
+<header id="hero" class="band">
+  <div class="wrap">
+    <div>
+      <div class="kanji">生き甲斐 · iki-gai</div>
+      <h1>Seven days toward what makes your life worth living</h1>
+      <p class="lede">A guided week of reflection on the Japanese idea of ikigai. Fifteen to twenty-five quiet minutes a day, one question to carry with you, and at the end, a plan you can print and act on. Your answers stay on this device.</p>
+      <button class="pri" id="startBtn">Begin</button>
+      <div class="prog" id="prog"></div>
+    </div>
+    <svg id="venn" viewBox="0 0 400 400" role="img" aria-label="Four overlapping circles: what you love, what you are good at, what the world needs, what sustains you. Ikigai is at the centre."></svg>
+  </div>
+</header>
+
+<style>
+#nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+#nav a{flex:none;text-decoration:none;color:var(--mute);padding:8px 14px;border-radius:999px;font-size:15px;font-weight:500;min-height:44px;display:flex;align-items:center;gap:6px;border:1.5px solid transparent}
+#nav a.today{border-color:var(--shu);color:var(--shu)}
+#nav a.done::after{content:"✓";font-weight:700;color:var(--shu)}
+#nav a[aria-current=page]{background:var(--ai);color:var(--bg);border-color:var(--ai)}
+#nav a[aria-current=page]::after{color:var(--bg)}
+.scroll{overflow-x:auto}
+</style>
+<nav id="nav" aria-label="Your week"><div class="scroll" id="navIn"></div></nav>
+
+<style>
+main .wrap{max-width:820px}
+.stage h2{font-size:clamp(32px,5vw,46px)}
+.eyebrow{color:var(--shu);font-weight:700;font-size:15px;margin-bottom:6px}
+.intro{color:var(--mute);font-size:18px}
+.teach p{max-width:66ch}
+.q{padding:26px 0;border-top:1px solid var(--line)}
+.q h3{font-size:clamp(20px,2.6vw,24px);font-weight:600}
+.q .hint{color:var(--mute);font-size:15px;margin:-4px 0 12px}
+textarea,input[type=text],input[type=date],input[type=time]{width:100%;font:16px/1.55 "Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid transparent;border-radius:14px;padding:12px 16px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--ai);outline:none}
+.deeper{margin-top:12px}
+.deeper>button{border:0;padding:8px 0;color:var(--shu);background:none}
+.deeper .dq{font-family:"Shippori Mincho",serif;font-weight:600;font-size:19px;margin:6px 0 10px;color:var(--shu)}
+.saved{font-size:13px;color:var(--mute);min-height:18px;margin-top:4px}
+.sec{display:flex;align-items:center;gap:12px;margin:40px 0 4px}
+.sec .dot{width:22px;height:22px;border-radius:50%;flex:none}
+.sec h3{margin:0;font-size:clamp(24px,3vw,30px)}
+.sub{color:var(--mute);margin-bottom:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--line);margin-top:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.pause{background:var(--soft);border-radius:18px;padding:18px 20px;margin:8px 0 18px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pause p{margin:0;flex:1 1 260px;font-family:"Shippori Mincho",serif;font-size:19px;line-height:1.45}
+.pause button.on{background:var(--ai);color:var(--bg)}
+.ponder{background:var(--ai);color:var(--bg);border-radius:22px;padding:clamp(22px,4vw,36px);margin:34px 0 10px}
+.ponder small{display:block;font-weight:700;opacity:.85;margin-bottom:8px}
+.ponder p{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.25;margin:0}
+.lock{background:var(--soft);border-radius:22px;padding:28px;text-align:left}
+.lock h3{font-size:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-weight:500;font-size:15px;padding:8px 16px}
+.mood{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.mood>div{border-radius:16px;padding:14px;background:color-mix(in srgb,var(--m) 14%,var(--bg))}
+.mood small{display:block;font-weight:700;font-size:13px;margin-bottom:8px;color:var(--ink)}
+.mood button{border-color:var(--m);color:var(--ink);font-weight:500;font-size:15px;padding:6px 14px}
+.mood button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.wheel>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.2em;gap:12px;align-items:center;padding:6px 0;font-size:16px}
+.wheel input{width:100%;accent-color:var(--shu);min-height:44px}
+.wheel output{font-weight:700;color:var(--ai);text-align:right}
+.rate{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 0;font-size:15px;color:var(--mute)}
+.rate div{display:flex;gap:6px}.rate button{width:44px;padding:0;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 24px}
+.steps div{background:var(--soft);border-radius:18px;padding:18px;font-size:15px}
+.steps b{display:block;font-family:"Shippori Mincho",serif;font-size:20px;color:var(--ai);margin-bottom:6px}
+.trad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+.trad div{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.trad small{display:block;color:var(--shu);font-weight:700;font-size:13px;margin-bottom:6px}
+.trad p{font-family:"Shippori Mincho",serif;font-size:18px;line-height:1.45;margin:0 0 8px}
+.trad span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:18px 0}
+.two>div{background:var(--soft);border-radius:18px;padding:20px}
+.two h3{font-size:21px}
+.big{font-family:"Shippori Mincho",serif;font-size:clamp(44px,8vw,68px);color:var(--ai);line-height:1}
+.parts{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 24px}
+.parts div{flex:1 1 200px}.parts b{display:block;font-size:19px}
+.days{list-style:none;padding:0;margin:10px 0 24px}
+.days li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.days b{color:var(--shu)}
+.src{font-size:14px;color:var(--mute)}
+.remind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:460px;margin:10px 0 14px}
+.remind label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+.confirm{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.confirm.on{display:flex}
+@media(max-width:640px){.two,.steps,.trad,.mood{grid-template-columns:minmax(0,1fr)}.wheel>div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}}
+</style>
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<style>
+footer{background:var(--soft);color:var(--mute);font-size:14px}
+footer p{max-width:none;margin:0}
+</style>
+<footer class="band"><div class="wrap"><p>Made for reflection among friends. This is a reflective practice, not therapy or medical care. Nothing you write leaves this device unless you copy or save it.</p></div></footer>
+
+<script>
+{
+const KEY='ikigai.v1';
+const APP=location.origin+location.pathname;
+let S={};
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)||{}}catch(e){}
+for(const k of ['a','d','r','done','early','m','w1','w2','rem'])S[k]=S[k]||{};
+S.v=S.v||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dparse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const wk=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const val=id=>(S.a[id]||'').trim();
+const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
+
+/* ---------- content ---------- */
+const CIRCLES=[
+ {k:'love',name:'What you love',col:'var(--c1)',sub:'What lights you up, with no one keeping score.',qs:[
+  ['love1','What did you love doing as a kid, before anyone told you what it was worth?','What part of that is still alive in you, even in a different form?'],
+  ['love2','What could you talk about for an hour while friends watch your face light up?','What is it about that subject that feels like home?'],
+  ['love3','If money and other people\'s opinions vanished, how would you spend an ordinary Tuesday?','What is stopping you from spending one hour of a real Tuesday that way?']]},
+ {k:'good',name:'What you\'re good at',col:'var(--c2)',sub:'Gifts and skills, earned and natural.',qs:[
+  ['good1','What do people come to you for: advice, help, a skill, a feeling?','What does that say about how others see you that you might not see yourself?'],
+  ['good2','What skill did you build that once felt impossible?','What did building it teach you about who you are under pressure?'],
+  ['good3','What feels easy to you but seems hard for others?','Are you undervaluing it because it comes easily?']]},
+ {k:'need',name:'What the world needs',col:'var(--c3)',sub:'The world can be one person, a family, a town.',qs:[
+  ['need1','What problem do you notice that others seem to walk right past?','Why do you think you, in particular, notice it?'],
+  ['need2','Whose life do you most want to make better? Name them.','What would "better" actually look like for them, in their words?'],
+  ['need3','What would you want your community to say you added?','What are you doing this year that moves toward that?']]},
+ {k:'sus',name:'What sustains you',col:'var(--c4)',sub:'Money, yes, and also time, energy and stability.',qs:[
+  ['sus1','What value do you create that people would gladly trade for?','Which part of that value would you keep creating for free?'],
+  ['sus2','If your current work vanished tomorrow, what would someone hire you to do?','Does that answer excite you, scare you, or both?'],
+  ['sus3','What do you need, in money, rest or support, to keep giving your best?','Where are you running on empty right now?']]}
+];
+const ROOMS=[
+ {k:'self',name:'Self',col:'#1f7a8c',sub:'Your body, mind, rest and play. The person under the roles.',q:['self1','What does caring for yourself actually look like: body, mind and play?','What do you only allow yourself once everything else is done?']},
+ {k:'spirit',name:'Spirit',col:'#b07d1a',sub:'Whatever connects you to something larger: God, faith, nature, love, the human story, mystery. Use your own words.',q:['sp1','When do you feel most connected to something larger than yourself?','What do you believe those moments are telling you?']},
+ {k:'home',name:'Home',col:'#c2556f',sub:'Family, friendship, the people and places that hold you.',q:['home1','Who are you most yourself with, and what do you give each other?','What do they need from you in this season that they may not ask for?']},
+ {k:'work',name:'Work',col:'#3d4f7c',sub:'Paid or unpaid: your craft, your service, the work your hands do.',q:['work1','When does your work feel like a calling rather than a job?','What would have to change to have more of those days?']}
+];
+const WHEEL=[['health','Health and energy'],['close','Closest relationship'],['family','Family'],['friends','Friends and community'],['work','Work and calling'],['money','Money and security'],['spirit','Faith and inner life'],['play','Fun, rest and play']];
+const MOOD=[
+ {k:'y',n:'High energy, pleasant',c:'#d99a1e',w:['excited','hopeful','proud','inspired','energized','joyful']},
+ {k:'r',n:'High energy, unpleasant',c:'#d64933',w:['anxious','frustrated','stressed','irritated','overwhelmed','restless']},
+ {k:'g',n:'Low energy, pleasant',c:'#3f8f66',w:['calm','content','grateful','peaceful','relieved','at ease']},
+ {k:'b',n:'Low energy, unpleasant',c:'#3b6fb6',w:['tired','sad','lonely','discouraged','numb','disappointed']}
+];
+const VALUES=['Faith','Family','Love','Honesty','Courage','Generosity','Service','Adventure','Creativity','Excellence','Freedom','Security','Health','Humor','Learning','Wisdom','Loyalty','Justice','Peace','Beauty','Craft','Leadership','Independence','Community','Gratitude','Humility','Legacy','Play','Presence','Growth'];
+const LENSES=[['christian','Christian'],['jewish','Jewish'],['muslim','Muslim'],['hindu','Hindu'],['buddhist','Buddhist'],['spiritual','Spiritual, not religious'],['secular','Secular or humanist'],['other','Another path, or rather not say']];
+const LHINT={christian:'You might think of prayer, worship, scripture, or moments you sensed God near.',jewish:'You might think of Shabbat, prayer, study, the holidays, or tikkun olam, repairing the world.',muslim:'You might think of salah, Ramadan, the Qur\'an, or moments of remembrance (dhikr).',hindu:'You might think of puja, devotion, your dharma, or yoga in its fullest sense.',buddhist:'You might think of meditation, compassion, or a moment of complete stillness.',spiritual:'You might think of nature, silence, art, music, or a moment of awe.',secular:'You might think of nature, science, art, love, community, or the long human story you belong to.'};
+const TRAD=[
+ {l:['jewish','christian'],t:'Jewish and Christian scripture',q:'“To every thing there is a season, and a time to every purpose under the heaven.”',s:'Ecclesiastes 3:1 (King James Version)'},
+ {l:['christian'],t:'Christian',q:'Jesus describes a grain of wheat that must fall into the ground and die before it can bear much fruit.',s:'John 12:24'},
+ {l:['muslim'],t:'Islam',q:'The Qur\'an promises, twice in a row, that with hardship comes ease.',s:'Qur\'an 94:5–6'},
+ {l:['hindu'],t:'Hindu',q:'Krishna counsels doing your work fully while releasing attachment to its results.',s:'Bhagavad Gita 2:47'},
+ {l:['buddhist','spiritual'],t:'Buddhist and Japanese',q:'Mujō (無常), impermanence: everything changes, and suffering grows when we cling to the old shape of things.',s:'A core Buddhist teaching, deep in Japanese culture'},
+ {l:['secular'],t:'Stoic',q:'Marcus Aurelius reminded himself that the universe is change, and that our life is shaped by how we meet it.',s:'Meditations, Book 4'},
+ {l:['secular','spiritual','other'],t:'Modern psychology',q:'Every transition begins with an ending, passes through an uncertain in-between, and only then becomes a new beginning.',s:'William Bridges, Transitions (1980)'}
+];
+const REVIEWNOTE={christian:'Christians may recognize this as a form of the Examen, prayed with God.',jewish:'Some keep it as part of a Shabbat reflection.',muslim:'It pairs naturally with muḥāsaba, the practice of self-accounting.',hindu:'Some pair it with svādhyāya, the practice of self-study.',buddhist:'Begin with a few minutes of sitting meditation.',spiritual:'Try it outdoors, or with a candle lit.',secular:'Seneca kept a nightly review much like this.'};
+const TALK=['What is a small joy of yours that might surprise the rest of us?','Which day of the week was hardest, and why do you think that is?','Where do you see someone else\'s ikigai more clearly than they do?','What did your hardest season teach you that you would not trade back?','What is your if-then plan, and how can we hold you to it?','How can we help each other protect the small things that matter?'];
+
+const DAYS=[
+ {n:1,t:'Where I am now',s:'An honest inventory, before any framework',
+  pause:'Settle in. If you pray, pray. If you don’t, simply breathe. Today there is nothing to fix, only something to see.',
+  teach:`<p>Every good coach starts with where you actually are, not where you think you should be. Today is an honest inventory: your wins, your losses, where you are gaining ground and where you are losing it.</p><p>Look at it with kindness. Psychologist Kristin Neff's research on self-compassion suggests people change more readily when they meet their lives with warmth rather than harsh judgment. Write the way you would talk to a good friend who is on your side.</p>`,
+  ex:['wheel1'],
+  qs:[['me1','Describe yourself the way someone who loves you would.','Now describe yourself the way you do on a hard day. Which is closer to the truth?'],
+   ['me2','What are your wins from the last year or two? Big or small, public or private.','What did those wins ask of you, and what do they say about you?'],
+   ['me3','What have you lost, missed or let go of?','Is there anything there you haven\'t let yourself feel yet?'],
+   ['me4','Where are you gaining ground right now, and where are you losing it?','What is driving each?'],
+   ['me5','What are you carrying that most people don\'t see?','Who could help you carry it?'],
+   ['me6','If nothing changes in the next year, how will you feel about that?','If one thing changed, which would make the biggest difference?']],
+  ponder:'Where in your life do you feel most like yourself? Notice it when it happens today.'},
+ {n:2,t:'Small joys and what you value',s:'Ikigai usually starts small',
+  pause:'Before you begin, recall one ordinary moment from yesterday you are grateful for. Stay with it for three breaths.',
+  teach:`<p>In Japan, ikigai is rarely a grand mission. It is the morning coffee, the garden, the grandchild's visit, the craft done well. Neuroscientist Ken Mogi describes five pillars: start small, release yourself, harmony and sustainability, the joy of little things, and being in the here and now. Today's first questions follow them.</p><p>Then you will name your values. In acceptance and commitment therapy, values are described as directions rather than destinations: like heading west, you never arrive, but you always know whether you are facing it.</p>`,
+  qs:[['j1','Start small: what is one small thing you do well and take quiet pride in?','When did you last do it purely for its own sake?'],
+   ['j2','Release yourself: when do you lose track of time and forget about yourself?','What does that activity ask of you that the rest of life doesn\'t?'],
+   ['j3','Harmony: who or what would be a little worse off without you in it?','How do you show up for them in ways they may never see?'],
+   ['j4','Little things: name three small moments from the past week you\'d want to keep.','What do those moments have in common?'],
+   ['j5','Here and now: what makes you glad to get up on an ordinary morning?','If that were gone tomorrow, what would you reach for instead?']],
+  ex:['values'],
+  qs2:[['v1','Of your five values, which are you living most fully, and which least?','What would living the quiet one 10% more look like this week?']],
+  ponder:'Catch one small joy as it happens today. Pause for three breaths and let it land.'},
+ {n:3,t:'What you love, what you do well',s:'The first two circles',
+  pause:'Breathe in for a count of four, out for six. Let one question settle: what is mine to do?',
+  teach:`<p>You have probably seen the four-circle diagram: what you love, what you are good at, what the world needs, and what you can be paid for. It was popularized in the West in 2014. It is not how most Japanese people think of ikigai, but it is a useful mirror. Today, the first two circles.</p><p>Watch for <em>flow</em>, psychologist Mihaly Csikszentmihalyi's word for the state where skill meets challenge and time disappears. It often sits right where these two circles overlap.</p>`,
+  circles:['love','good'],ponder:'Notice when you lose track of time today, and what you were doing.'},
+ {n:4,t:'What the world needs, what sustains you',s:'The other two circles',
+  pause:'Bring to mind one person whose life is a little better because of you. Hold their face in your mind for a moment.',
+  teach:`<p>Meaning grows when we feel we matter to someone beyond ourselves. Today asks where you are needed, and what you need in return to keep going. "Sustains you" is broader than a paycheck: it includes time, rest, stability and the people who refill you.</p><p>Where the circles overlap: love and skill make <em>passion</em>, love and need make <em>mission</em>, need and sustenance make <em>vocation</em>, skill and sustenance make <em>profession</em>.</p>`,
+  circles:['need','sus'],ponder:'Notice who you helped today, even in a small way, and how it felt.'},
+ {n:5,t:'The four rooms of your life',s:'Self, spirit, home and work',
+  pause:'Picture each part of your life as a real room. Walk through them slowly in your mind. Notice which ones feel warm.',
+  teach:`<p>The circles ask what you do. The rooms ask where you live. Ikigai rarely lives in one room alone. It moves between self, spirit, home and work, and each room can feed or starve the others. For each room, rate how alive you feel there and how much of your time and energy it takes.</p>`,
+  ex:['rooms'],ponder:'Notice when you are in one room of your life but thinking about another.'},
+ {n:6,t:'Hard seasons, and when ikigai must change',s:'What holds, and what lets go',
+  pause:'Hold something in open hands, a stone or a cup. Notice what it is like to hold without gripping. This day can stir things up; go gently.',
+  teach:`<p>Psychiatrist Mieko Kamiya, in her 1966 book <em>On Ikigai</em>, studied people living through severe hardship and found that ikigai often survives suffering, and is sometimes discovered there.</p><p>Ikigai is also not a destination you reach and keep. Children grow up, careers close, bodies change, people we love die. The Japanese word <em>mujō</em> means impermanence. The question is not how to keep your ikigai fixed, but how to find the deeper "why" beneath it that can take a new form.</p>`,
+  ex:['change'],
+  qs:[['s1','Think of the hardest season of your life. What kept you going?','Was it a person, a routine, a belief, a responsibility? Name it plainly.'],
+   ['s3','What do you know now that you could not have learned any other way?','Who in your life might need to hear that right now?'],
+   ['ch1','What source of ikigai is changing now, or may in the next five to ten years?','What part of you resists that change, and what is it protecting?'],
+   ['ch2','If that role ended, what is the deeper "why" beneath it that could live on in a new form?','Name three other places that same why could show up.'],
+   ['ch3','What would you need to grieve or let go of?','Who could you grieve it with?'],
+   ['ch5','What do you want to remain true about you, no matter what changes?','What would you say to your future self in that season?']],
+  ponder:'What are you holding too tightly? Try loosening your grip on it, even a little.'},
+ {n:7,t:'Your ikigai and your plan',s:'From insight to action',
+  pause:'Read back over your week slowly, the way you would read a letter from an old friend. Notice what moves you.',
+  teach:`<p>Insight fades without action. Psychologist Gabriele Oettingen found that positive dreaming alone can actually drain the energy to act. What works better is to pair a wish with an honest look at the inner obstacle, then make an if-then plan, an approach called WOOP: Wish, Outcome, Obstacle, Plan. Peter Gollwitzer's research on these "if-then" plans shows they make follow-through much more likely.</p><p>First, rate your life again, as you did on Day 1.</p>`,
+  ex:['wheel2'],
+  qs:[['y1','Finish this sentence: I feel most alive when…','Look back at your week. What word or theme keeps showing up?'],
+   ['y2','In a sentence or two, my ikigai in this season of life seems to be…','Is this something you are, something you do, or something you protect?'],
+   ['w1','Wish: over the next 90 days, what is one thing you most want that would bring your life closer to your ikigai?','Why does this matter to you, really?','Make it challenging but possible.'],
+   ['w2','Outcome: imagine it has happened. What is the very best thing about it? Picture it vividly.','',''],
+   ['w3','Obstacle: what inside you is most likely to get in the way? A habit, a fear, a story you tell yourself.','When does this obstacle usually show up?','Look inward, not at circumstances.'],
+   ['w4','Plan: if that obstacle shows up, then I will…','','Write one sentence: "If ___, then I will ___."'],
+   ['y3','One small daily practice that will protect your ikigai:','What would make it easy to do even on your worst day?'],
+   ['y4','One 30-day experiment that will test it:','How will you know at the end whether it mattered?'],
+   ['y5','Who will you share this with, and when?','What do you hope they will understand about you?']],
+  ponder:'Who do you want to share this with, and what do you hope they understand about you?'}
+];
+const CH_IDS=CIRCLES.flatMap(c=>c.qs.map(x=>x[0]));
+const dayQ=d=>{const D=DAYS[d-1];let ids=[];if(d>1)ids.push('n'+d);ids.push(...(D.qs||[]).map(x=>x[0]),...(D.qs2||[]).map(x=>x[0]));if(D.circles)D.circles.forEach(k=>ids.push(...CIRCLES.find(c=>c.k===k).qs.map(x=>x[0])));if(d===5)ids.push(...ROOMS.map(r=>r.q[0]),'ip1','ip2');return ids};
+const allQ=DAYS.flatMap(D=>dayQ(D.n));
+const done=ids=>ids.filter(id=>val(id)).length;
+
+/* ---------- schedule ---------- */
+const today=()=>dparse(dstr(new Date()));
+function avail(){if(!S.start)return 1;return Math.max(1,Math.min(7,Math.round((today()-dparse(S.start))/864e5)+1))}
+const isOpen=d=>d<=avail()||S.early[d]||S.done[d];
+function curDay(){for(let d=1;d<=7;d++)if(!S.done[d])return d;return 8}
+
+/* ---------- pieces ---------- */
+function q(id,title,deep,hint){
+ const dv=S.d[id]||'';const open=!!dv.trim();
+ return `<div class="q"><h3>${esc(title)}</h3>${hint?`<p class="hint">${esc(hint)}</p>`:''}
+ <textarea id="t-${id}" data-id="${id}" aria-label="${esc(title)}" placeholder="Write freely. No one is grading this.">${esc(S.a[id]||'')}</textarea>
+ ${deep?`<div class="deeper"><button data-open="${id}" ${open?'hidden':''}>Go deeper →</button>
+ <div id="dp-${id}" ${open?'':'hidden'}><div class="dq">${esc(deep)}</div><textarea id="d-${id}" data-did="${id}" aria-label="${esc(deep)}" placeholder="Take your time.">${esc(dv)}</textarea></div></div>`:''}
+ <div class="saved" id="sv-${id}"></div></div>`;
+}
+const pause=t=>`<div class="pause"><p>${esc(t)}</p><button data-pause="1">One minute of stillness</button></div>`;
+function mood(d){const sel=S.m[d]||[];return `<div class="sec"><span class="dot" style="background:var(--shu)"></span><h3>How are you arriving today?</h3></div><p class="sub">Pick up to three words. Naming a feeling precisely is a core emotional intelligence skill: it helps you understand it instead of being run by it.</p>
+ <div class="mood">${MOOD.map(g=>`<div style="--m:${g.c}"><small>${g.n}</small><div class="chips">${g.w.map(w=>`<button data-mood="${d}:${w}" aria-pressed="${sel.includes(w)}">${w}</button>`).join('')}</div></div>`).join('')}</div>`}
+function wheel(key,label){const W=S[key];return `<div class="sec"><span class="dot" style="background:var(--ai)"></span><h3>${label}</h3></div><p class="sub">How satisfied are you with each area right now? 1 is "deeply unsatisfied," 10 is "couldn't be better." Go with your first instinct and move each slider.</p>
+ <div class="wheel">${WHEEL.map(([k,n])=>`<div><label for="${key}-${k}">${n}</label><input type="range" min="1" max="10" id="${key}-${k}" data-wheel="${key}:${k}" value="${W[k]||5}"><output id="o-${key}-${k}">${W[k]||'–'}</output></div>`).join('')}</div>`}
+function rate(k,f,label){const v=(S.r[k]||{})[f]||0;return `<div class="rate"><span>${label}</span><div>${[1,2,3,4,5].map(n=>`<button data-rate="${k}:${f}:${n}" aria-pressed="${v===n}" aria-label="${label} ${n} of 5">${n}</button>`).join('')}</div></div>`}
+function values(){return `<div class="sec"><span class="dot" style="background:var(--c3)"></span><h3>Your core values</h3></div><p class="sub">Choose the five that matter most to you, not the ones you think should. <span id="vc">${S.v.length}/5 chosen</span></p>
+ <div class="chips" id="vals">${VALUES.map(v=>`<button data-val="${v}" aria-pressed="${S.v.includes(v)}">${v}</button>`).join('')}</div>`}
+function roomsEx(){return ROOMS.map(r=>`<div class="sec"><span class="dot" style="background:${r.col}"></span><h3>${esc(r.name)}</h3></div><p class="sub">${esc(r.sub)}</p>
+ ${rate(r.k,'alive','How alive do you feel here?')}${rate(r.k,'energy','How much of your time and energy goes here?')}
+ ${q(r.q[0],r.q[1],r.q[2],r.k==='spirit'?LHINT[S.lens]:'')}`).join('')+`<div class="sec"><span class="dot" style="background:var(--shu)"></span><h3>How the rooms connect</h3></div>`+
+ q('ip1','Where does one room feed another? Faith that steadies work, home that refuels you, play that makes you kinder.','How could you protect that connection on purpose?')+
+ q('ip2','Where is one room stealing from another right now?','What is one boundary or trade you could make this month?')}
+function changeEx(){const t=[...TRAD].sort((a,b)=>(b.l.includes(S.lens)?1:0)-(a.l.includes(S.lens)?1:0));
+ return `<h3>Three movements of change</h3><div class="steps"><div><b>An ending</b>Name what is ending. Grieve it honestly. Skipping this step is how people get stuck.</div><div><b>The in-between</b>A fog where the old is gone and the new hasn't come. It feels empty, but it is often where the deepest growth happens.</div><div><b>A beginning</b>Small experiments, not grand plans. The new form of your ikigai is usually found by trying, not by thinking.</div></div>
+ <h3>What many traditions say</h3><div class="trad">${t.map(x=>`<div><small>${esc(x.t)}${x.l.includes(S.lens)?' · your tradition':''}</small><p>${esc(x.q)}</p><span>${esc(x.s)}</span></div>`).join('')}</div>
+ <p class="note">If a season is too close or too raw, skip any question here. You can always come back.</p>`}
+
+/* ---------- reminders ---------- */
+function remTimes(){const tm=(S.rem.time||'07:00').split(':').map(Number);const d=dparse(S.rem.date||S.start||dstr(new Date()));const st=new Date(d.getFullYear(),d.getMonth(),d.getDate(),tm[0],tm[1]);return [st,new Date(st.getTime()+20*6e4)]}
+const cal=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+const DESC='Time for today’s ikigai reflection: about 20 quiet minutes. Open the app: '+APP;
+function gcal(){const [a,b]=remTimes();const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Ikigai: today’s reflection')+'&dates='+cal(a)+'/'+cal(b)+'&details='+encodeURIComponent(DESC)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY;COUNT=7')+(tz?'&ctz='+encodeURIComponent(tz):'')}
+function ics(){const [a,b]=remTimes();const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ikigai week//EN','BEGIN:VEVENT','UID:ikigai-'+Date.now()+'@ikigai-week','DTSTAMP:'+stamp,'DTSTART:'+cal(a),'DTEND:'+cal(b),'RRULE:FREQ=DAILY;COUNT=7','SUMMARY:Ikigai: today’s reflection','DESCRIPTION:'+DESC.replace(/,/g,'\\,'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Ikigai reflection','TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function remindBlock(){return `<div class="remind"><div><label for="remDate">Start date</label><input type="date" id="remDate" data-rem="date" value="${esc(S.rem.date||S.start||dstr(new Date()))}"></div><div><label for="remTime">Daily time</label><input type="time" id="remTime" data-rem="time" value="${esc(S.rem.time||'07:00')}"></div></div>
+ <div class="row"><a class="btn pri" id="gcal" href="${esc(gcal())}" target="_blank" rel="noopener">Add 7 reminders to Google Calendar</a><button id="icsBtn">Add to iPhone or Outlook calendar</button></div>
+ <div class="saved" id="remMsg" aria-live="polite"></div>
+ <p class="src">On iPhone, the calendar button opens Apple Calendar to add all seven. Or use Reminders: open Reminders, add "Ikigai reflection," set your time, choose Repeat: Daily, and End Repeat after 7 days. Keep this page's link in the note.</p>`}
+
+/* ---------- views ---------- */
+const NAV=[['welcome','Begin'],...DAYS.map(D=>['day'+D.n,'Day '+D.n]),['plan','My plan']];
+function welcome(){return `<section class="stage"><div class="eyebrow">Before you begin</div><h2>Ikigai is smaller, and deeper, than the poster</h2>
+<div class="parts"><div><div class="big">生き</div><b>iki — life</b>Being alive, day to day.</div><div><div class="big">甲斐</div><b>kai / gai — worth</b>The reward or value that effort brings.</div></div>
+<p>Put together: <strong>what makes life worth living.</strong> Not "your career purpose." The thing that makes you glad you get up. In Japan it is often small and personal, and you can have many. A large Japanese study of about 43,000 adults even found that people who reported no sense of ikigai had higher mortality over the following years (Sone and colleagues, 2008).</p>
+<h3>How the week works</h3>
+<p>One day at a time, about 15 to 25 minutes each. Every day opens with a short pause and a check-in on how you are feeling, then a few questions, then one question to carry with you through the day. The next morning begins with what you noticed.</p>
+<ul class="days">${DAYS.map(D=>`<li><b>Day ${D.n}</b><span><strong>${esc(D.t)}.</strong> ${esc(D.s)}.</span></li>`).join('')}<li><b>After</b><span><strong>Your plan.</strong> A printable page: your ikigai statement, your values, before-and-after picture, and a 90-day plan.</span></li></ul>
+<h3>A practice, not a quiz</h3>
+<p>Treat this the way people have always treated contemplative practice: slowly, honestly, in a quiet place. If you pray, pray. If you meditate, sit. If neither, simply breathe. There are no scores and no personality types, only what is true for you.</p>
+<h3>Bring your own tradition (optional)</h3>
+<p>Choosing one adds language and practices from it. It never takes anything away: everyone sees the wisdom of many traditions side by side.</p>
+<div class="chips" style="margin-bottom:28px">${LENSES.map(l=>`<button data-lens="${l[0]}" aria-pressed="${S.lens===l[0]}">${l[1]}</button>`).join('')}</div>
+<h3>Set a daily reminder</h3>
+<p>Pick a quiet time you can protect for seven days. Early mornings and the last half hour before bed work well for most people.</p>
+${remindBlock()}
+<div class="pager"><span></span><button class="pri" data-go="day1">Start Day 1 →</button></div></section>`}
+
+function dayView(d){
+ const D=DAYS[d-1];
+ if(!isOpen(d)){const opens=addDays(dparse(S.start||dstr(new Date())),d-1);
+  return `<section class="stage"><div class="lock"><div class="eyebrow">Day ${d} · ${esc(D.t)}</div><h3>This day opens ${wk(opens)}</h3><p>One day at a time gives each question room to work on you, and gives you a day to carry the last one around. If you'd rather keep going, that's your call.</p><div class="row"><button class="pri" data-go="day${curDay()<=7?curDay():7}">Go to today</button><button data-early="${d}">Open it now anyway</button></div></div></section>`}
+ let h=`<section class="stage"><div class="eyebrow">Day ${d} of 7</div><h2>${esc(D.t)}</h2>${pause(D.pause)}`;
+ if(d>1)h+=`<div class="q" style="border:0;padding-top:0"><h3>Yesterday you carried this question: “${esc(DAYS[d-2].ponder)}”</h3><p class="hint">What did you notice?</p><textarea id="t-n${d}" data-id="n${d}" aria-label="What did you notice?" placeholder="Even a sentence is enough.">${esc(S.a['n'+d]||'')}</textarea><div class="saved" id="sv-n${d}"></div></div>`;
+ h+=mood(d)+`<div class="teach" style="margin-top:34px">${D.teach}</div>`;
+ const ex=D.ex||[];
+ if(ex.includes('wheel1'))h+=wheel('w1','Your life right now');
+ if(ex.includes('wheel2'))h+=wheel('w2','Your life now, after a week of reflection');
+ if(ex.includes('change'))h+=changeEx();
+ if(D.qs&&d===7)h+=`<div class="sec"><span class="dot" style="background:var(--shu)"></span><h3>Your ikigai, in your words</h3></div>`;
+ h+=(D.qs||[]).map((x,i)=>(d===7&&i===2?`<div class="sec"><span class="dot" style="background:var(--ai)"></span><h3>Your 90-day plan</h3></div><p class="sub">Wish, Outcome, Obstacle, Plan. Keep each answer short and concrete.</p>`:'')+(d===7&&i===6?`<div class="sec"><span class="dot" style="background:var(--c3)"></span><h3>Practices and people</h3></div>`:'')+q(x[0],x[1],x[2],x[3])).join('');
+ if(ex.includes('values'))h+=values();
+ h+=(D.qs2||[]).map(x=>q(x[0],x[1],x[2])).join('');
+ if(D.circles)h+=D.circles.map(k=>{const c=CIRCLES.find(c=>c.k===k);return `<div class="sec"><span class="dot" style="background:${c.col}"></span><h3>${esc(c.name)}</h3></div><p class="sub">${esc(c.sub)}</p>${c.qs.map(x=>q(x[0],x[1],x[2])).join('')}`}).join('');
+ if(ex.includes('rooms'))h+=roomsEx();
+ h+=`<div class="ponder"><small>${d<7?'Carry this with you today':'Before you share it'}</small><p>${esc(D.ponder)}</p></div>`;
+ const fin=S.done[d];
+ h+=`<div class="pager">${fin?`<span class="src">Finished ${esc(wk(dparse(fin)))}.</span>`:`<button class="pri" data-finish="${d}">${d<7?'I’m done for today':'Finish and see my plan'}</button>`}${d<7?`<button data-go="day${d+1}">Day ${d+1} →</button>`:`<button data-go="plan">My plan →</button>`}</div>`;
+ return h+'</section>';
+}
+
+/* ---------- analysis ---------- */
+const STOP=new Set("the and for that with this have from they them their there what when where which who whom will would could should about into just like really very much more most some than then also been being were was are is am be it its it's i'm i've i'd me my mine myself you your yours our ours we us he she his her him not but can all any one two out get got make made lot lots thing things something anything everything even still because over only own too way want wanted know think feel felt able other others how why did does doing done each every always never sometimes maybe yes no time times day days people person life making before after around while again often today week year years".split(' '));
+const txt=id=>[val(id),(S.d[id]||'').trim()].filter(Boolean).join(' ');
+function themes(){const c={};allQ.forEach(id=>txt(id).toLowerCase().replace(/[’]/g,"'").match(/[a-z][a-z']{2,}/g)?.forEach(w=>{w=w.replace(/'s$/,'');if(!STOP.has(w)&&w.length>2)c[w]=(c[w]||0)+1}));return Object.entries(c).filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,8)}
+function roomGap(){const r=ROOMS.map(x=>({n:x.name,a:(S.r[x.k]||{}).alive||0,e:(S.r[x.k]||{}).energy||0})).filter(x=>x.a&&x.e);
+ return {drain:r.filter(x=>x.e-x.a>=2).sort((a,b)=>(b.e-b.a)-(a.e-a.a))[0],starve:r.filter(x=>x.a-x.e>=2).sort((a,b)=>(b.a-b.e)-(a.a-a.e))[0]}}
+function moodSum(){const c={y:0,r:0,g:0,b:0};let n=0;for(let d=1;d<=7;d++)(S.m[d]||[]).forEach(w=>{const g=MOOD.find(g=>g.w.includes(w));if(g){c[g.k]++;n++}});if(!n)return null;const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return {c,n,top:MOOD.find(g=>g.k===top[0])}}
+function wheelInsight(){const k1=Object.keys(S.w1);if(!k1.length)return {};const low=WHEEL.filter(([k])=>S.w1[k]).sort((a,b)=>S.w1[a[0]]-S.w1[b[0]])[0];
+ let up=null,down=null;WHEEL.forEach(([k,n])=>{if(S.w1[k]&&S.w2[k]){const dd=S.w2[k]-S.w1[k];if(dd>0&&(!up||dd>up.d))up={n,d:dd};if(dd<0&&(!down||dd<down.d))down={n,d:dd}}});return {low:low&&{n:low[1],v:S.w1[low[0]]},up,down}}
+function insights(){const o=[],wi=wheelInsight(),ms=moodSum(),g=roomGap(),th=themes();
+ if(wi.low)o.push(`On Day 1 you rated "${wi.low.n}" lowest, at ${wi.low.v} out of 10. Low scores are not failures; they are often where the next season of growth is waiting.`);
+ if(wi.up)o.push(`"${wi.up.n}" rose ${wi.up.d} point${wi.up.d>1?'s':''} over the week. Nothing in your circumstances may have changed. Attention alone can shift how we experience our lives.`);
+ if(wi.down)o.push(`"${wi.down.n}" fell over the week. Reflection sometimes surfaces what we had been avoiding. That is honest, not bad.`);
+ if(ms)o.push(`Most of the feelings you named this week were ${ms.top.n.toLowerCase()} (${ms.top.w.filter(w=>Object.values(S.m).flat().includes(w)).slice(0,3).join(', ')}). What does that tell you about this season?`);
+ if(g.drain)o.push(`"${g.drain.n}" takes more of your energy than the life it gives back.`);
+ if(g.starve)o.push(`"${g.starve.n}" makes you feel alive, yet gets little of your time.`);
+ if(th[0])o.push(`The word "${th[0][0]}" came up ${th[0][1]} times across your week.`);
+ return o}
+function sitWith(){const out=[],g=roomGap(),th=themes();
+ const C=CIRCLES.map(c=>({n:c.name,w:c.qs.reduce((s,x)=>s+words(txt(x[0])),0)}));const said=C.filter(c=>c.w);
+ C.filter(c=>!c.w).forEach(c=>out.push(`You left "${c.n}" blank. What made it hard to answer?`));
+ if(said.length>1){const q=said.reduce((a,b)=>a.w<=b.w?a:b);out.push(`Your answers in "${q.n}" were the quietest. Is that a circle you have outgrown, neglected, or never given yourself permission to want?`)}
+ if(th[0])out.push(`What is "${th[0][0]}" pointing to that you have not said out loud yet?`);
+ if(g.drain)out.push(`What would it take to change the trade you are making in "${g.drain.n}"?`);
+ if(val('ch1'))out.push('You named a change that is coming. What could you begin now, while you still have the old season to stand on?');
+ out.push(allQ.some(id=>(S.d[id]||'').trim())?'Re-read only your "Go deeper" answers. They are usually where the truest things are hiding.':'Pick the one question that stung a little, and go back to it with "Go deeper."');
+ return out.slice(0,5)}
+
+/* ---------- plan / portrait ---------- */
+const PCSS=`.pt .ph{background:var(--ai);color:var(--bg);border-radius:24px;padding:clamp(24px,5vw,48px);margin-bottom:26px}
+.pt .ph .who{font-size:15px;opacity:.85;margin-bottom:16px}
+.pt .ph .st{font-family:"Shippori Mincho",Georgia,serif;font-weight:800;font-size:clamp(26px,4.4vw,38px);line-height:1.2;margin:0 0 16px;color:inherit}
+.pt .ph .alive{font-size:18px;opacity:.92;margin:0}
+.pt h3{font-size:clamp(22px,3vw,28px);margin:34px 0 12px}
+.pt .lead{color:var(--mute);margin:-4px 0 14px}
+.pt .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt .plan>div{background:var(--soft);border-radius:16px;padding:16px 18px}
+.pt .plan .wide{grid-column:1/-1}
+.pt small.k{display:block;color:var(--shu);font-weight:700;font-size:13px;margin-bottom:4px}
+.pt .ifthen{font-family:"Shippori Mincho",Georgia,serif;font-size:21px;line-height:1.4}
+.pt .dates{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;margin-top:6px}
+.pt .dates span::before{content:"";display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;margin-right:8px;vertical-align:-2px}
+.pt .cir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt .cc{border-radius:16px;padding:16px 18px;background:color-mix(in srgb,var(--c) 13%,var(--bg))}
+.pt .cc b{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:6px}
+.pt .cc b::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c);flex:none}
+.pt .cc p{margin:0 0 6px;font-size:15px}.pt .cc .em{color:var(--mute);font-style:italic}
+.pt .chips{display:flex;flex-wrap:wrap;gap:8px}
+.pt .chip{padding:7px 15px;border-radius:999px;background:var(--soft);font-weight:700;color:var(--ai)}
+.pt .chip small{font-weight:400;color:var(--mute);margin-left:6px;font-size:13px}
+.pt .wh>div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:4px 0;font-size:15px}
+.pt .wh .bb{display:grid;gap:3px}.pt .wh i{display:block;height:9px;border-radius:5px}
+.pt .wh span:last-child{color:var(--mute);text-align:right;font-size:14px}
+.pt .key{font-size:13px;color:var(--mute);display:flex;gap:16px;margin-bottom:6px}.pt .key i{display:inline-block;width:12px;height:9px;border-radius:4px;margin-right:6px}
+.pt .mw>div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px;align-items:center}
+.pt .mw em{font-style:normal;display:inline-block;padding:2px 10px;border-radius:999px;margin:2px 4px 2px 0;color:#fff;font-size:14px}
+.pt .rm{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pt .rm>div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:3px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.pt .rm i{display:block;height:10px;border-radius:5px}
+.pt .kv{margin:12px 0 0}
+.pt blockquote{margin:0;padding:4px 0 4px 20px;border-left:3px solid var(--shu);font-family:"Shippori Mincho",Georgia,serif;font-size:20px;line-height:1.45}
+.pt ul.ls{list-style:none;padding:0;margin:0}.pt ul.ls li{padding:10px 0;border-top:1px solid var(--line)}
+.pt ol.sit{padding-left:1.3em}.pt ol.sit li{margin-bottom:10px}
+.pt .obs{background:var(--soft);border-radius:16px;padding:6px 18px}.pt .obs p{margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}.pt .obs p:last-child{border:0}
+.pt .stamp{color:var(--mute);font-size:13px;margin-top:28px}
+.pt .brk{margin-top:44px;padding-top:6px;border-top:2px solid var(--line)}
+@media(max-width:620px){.pt .plan,.pt .cir{grid-template-columns:minmax(0,1fr)}.pt .wh>div{grid-template-columns:7em minmax(0,1fr) 3.8em}}`;
+{const st=document.createElement('style');st.textContent=PCSS;document.head.appendChild(st);}
+
+function planHTML(){
+ const now=new Date(),d30=addDays(now,30),d90=addDays(now,90),nm=(S.name||'').trim();
+ const P=t=>t?`<p>${esc(t)}</p>`:'';const box=(k,v,cls)=>v?`<div${cls?` class="${cls}"`:''}><small class="k">${k}</small>${esc(v)}</div>`:'';
+ let h=`<div class="pt"><div class="ph"><div class="who">${nm?esc(nm)+'’s ikigai':'My ikigai'} · ${fmt(now)}</div>
+ <p class="st">${val('y2')?esc(val('y2')):'Your ikigai statement appears here once you write it on Day 7.'}</p>
+ ${val('y1')?`<p class="alive">I feel most alive when ${esc(val('y1').replace(/^i feel most alive when\s*/i,''))}</p>`:''}</div>`;
+ h+=`<h3>My plan</h3><div class="plan">${box('My 90-day wish',val('w1'),'wide')}${box('The best outcome',val('w2'))}${box('My inner obstacle',val('w3'))}
+ ${val('w4')?`<div class="wide"><small class="k">My if-then plan</small><div class="ifthen">${esc(val('w4'))}</div></div>`:''}
+ ${box('Every day',val('y3'))}${box(`30-day experiment · ${fmt(now)} to ${fmt(d30)}`,val('y4'))}
+ <div class="wide"><small class="k">Every week, ask</small>1. Where did I feel most alive this week?<br>2. Where did I feel drained, or far from what matters?<br>3. What is one small thing to carry into next week?<div class="src" style="margin-top:6px">${esc(REVIEWNOTE[S.lens]||'Many traditions keep a practice like this: the Christian Examen, the Stoic evening review, the Islamic practice of muḥāsaba.')}</div></div>
+ ${box('Sharing with',val('y5'),'wide')}
+ <div class="wide"><small class="k">Check-ins</small><div class="dates"><span>30 days · ${fmt(d30)}</span><span>90 days · ${fmt(d90)}</span><span>Retake the week in 6 months</span></div></div></div>`;
+ if(S.v.length)h+=`<h3>My core values</h3><div class="chips">${S.v.map(v=>`<span class="chip">${esc(v)}</span>`).join('')}</div>${val('v1')?`<p class="kv">${esc(val('v1'))}</p>`:''}`;
+ const wk1=Object.keys(S.w1).length;
+ if(wk1){const two=Object.keys(S.w2).length;h+=`<h3>Where I am: before and after</h3>${two?`<div class="key"><span><i style="background:var(--mute);opacity:.5"></i>Day 1</span><span><i style="background:var(--shu)"></i>Day 7</span></div>`:''}<div class="wh">${WHEEL.map(([k,n])=>{const a=S.w1[k],b=S.w2[k];if(!a&&!b)return '';return `<div><span>${n}</span><span class="bb">${a?`<i style="width:${a*10}%;background:var(--mute);opacity:.5"></i>`:''}${b?`<i style="width:${b*10}%;background:var(--shu)"></i>`:''}</span><span>${a||'–'}${b?' → '+b:''}</span></div>`}).join('')}</div>`}
+ const obs=insights();
+ if(obs.length)h+=`<h3>What stands out</h3><p class="lead">Patterns drawn from your week, the way a coach would point them out.</p><div class="obs">${obs.map(o=>`<p>${esc(o)}</p>`).join('')}</div>`;
+ h+=`<h3>Questions to sit with</h3><ol class="sit">${sitWith().map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+ h+=`<div class="brk"><h3>The fuller picture</h3><p class="lead">Everything behind the plan, for when you re-read it.</p></div>`;
+ if(val('me2')||val('me3')||val('me4')){h+=`<h3>Where I started</h3><div class="plan">${box('Wins',val('me2'))}${box('Losses',val('me3'))}${box('Gaining and losing ground',val('me4'),'wide')}</div>`}
+ const md=[1,2,3,4,5,6,7].filter(d=>(S.m[d]||[]).length);
+ if(md.length)h+=`<h3>My emotional week</h3><div class="mw">${md.map(d=>`<div><span>Day ${d}</span><span>${S.m[d].map(w=>{const g=MOOD.find(g=>g.w.includes(w));return `<em style="background:${g?g.c:'#888'}">${esc(w)}</em>`}).join('')}</span></div>`).join('')}</div>`;
+ h+=`<h3>My four circles</h3><div class="cir">${CIRCLES.map(c=>{const a=c.qs.map(x=>val(x[0])).filter(Boolean);return `<div class="cc" style="--c:${c.col}"><b>${esc(c.name)}</b>${a.length?a.map(P).join(''):'<p class="em">Not answered yet.</p>'}</div>`}).join('')}</div>`;
+ const rr=ROOMS.filter(r=>S.r[r.k]&&(S.r[r.k].alive||S.r[r.k].energy));
+ if(rr.length){const g=roomGap();h+=`<h3>My four rooms</h3><p class="lead">How alive I feel in each, against how much of me it takes.</p>${rr.map(r=>{const v=S.r[r.k];return `<div class="rm"><b>${esc(r.name)}</b><div><span>Alive</span><i style="width:${(v.alive||0)*20}%;background:${r.col}"></i><span>Energy</span><i style="width:${(v.energy||0)*20}%;background:var(--mute);opacity:.45"></i></div></div>`}).join('')}${val('ip1')?`<div class="kv"><small class="k">Where one room feeds another</small>${esc(val('ip1'))}</div>`:''}${val('ip2')?`<div class="kv"><small class="k">Where one room steals from another</small>${esc(val('ip2'))}</div>`:''}`}
+ if(val('ch2')||val('ch5')||val('s3')){h+=`<h3>When my ikigai changes shape</h3>${val('ch2')?`<blockquote>${esc(val('ch2'))}</blockquote><p class="lead" style="margin-top:8px">The deeper why beneath my roles.</p>`:''}${val('ch5')?`<div class="kv"><small class="k">What stays true, whatever changes</small>${esc(val('ch5'))}</div>`:''}${val('s3')?`<div class="kv"><small class="k">What hard seasons taught me</small>${esc(val('s3'))}</div>`:''}`}
+ const joys=['j1','j2','j3','j4','j5'].filter(val);if(joys.length)h+=`<h3>Small joys to protect</h3><ul class="ls">${joys.map(id=>`<li>${esc(val(id))}</li>`).join('')}</ul>`;
+ const ns=[2,3,4,5,6,7].filter(d=>val('n'+d));if(ns.length)h+=`<h3>What I noticed through the week</h3><ul class="ls">${ns.map(d=>`<li><small class="k">${esc(DAYS[d-2].ponder)}</small>${esc(val('n'+d))}</li>`).join('')}</ul>`;
+ const th=themes();if(th.length)h+=`<h3>Words I kept returning to</h3><div class="chips">${th.map(([w,n])=>`<span class="chip">${esc(w)}<small>×${n}</small></span>`).join('')}</div>`;
+ return h+`<p class="stamp">Ikigai (生き甲斐): what makes life worth living. From a seven-day reflection.</p></div>`;
+}
+function planText(){
+ const now=new Date(),d30=addDays(now,30),d90=addDays(now,90),nm=(S.name||'').trim(),L=[];const add=(k,v)=>{if(v)L.push(k+': '+v)};
+ L.push((nm?nm+'’s':'MY')+' IKIGAI · '+fmt(now),'');
+ if(val('y2'))L.push(val('y2'),'');if(val('y1'))L.push('I feel most alive when '+val('y1').replace(/^i feel most alive when\s*/i,''),'');
+ L.push('MY PLAN');add('90-day wish',val('w1'));add('Best outcome',val('w2'));add('Inner obstacle',val('w3'));add('If-then plan',val('w4'));add('Every day',val('y3'));add(`30-day experiment (${fmt(now)} to ${fmt(d30)})`,val('y4'));
+ L.push('Every week: Where did I feel most alive? Where did I feel drained? What one small thing do I carry forward?');add('Sharing with',val('y5'));L.push(`Check-ins: ${fmt(d30)} and ${fmt(d90)}`,'');
+ if(S.v.length)L.push('MY CORE VALUES',S.v.join(' · '),'');
+ if(Object.keys(S.w1).length){L.push('WHERE I AM (Day 1 → Day 7, out of 10)');WHEEL.forEach(([k,n])=>{if(S.w1[k])L.push(`• ${n}: ${S.w1[k]}${S.w2[k]?' → '+S.w2[k]:''}`)});L.push('')}
+ const o=insights();if(o.length){L.push('WHAT STANDS OUT');o.forEach(x=>L.push('• '+x));L.push('')}
+ L.push('QUESTIONS TO SIT WITH');sitWith().forEach((s,i)=>L.push(`${i+1}. ${s}`));L.push('');
+ CIRCLES.forEach(c=>{const a=c.qs.map(x=>val(x[0])).filter(Boolean);if(a.length){L.push(c.name.toUpperCase());a.forEach(t=>L.push('• '+t));L.push('')}});
+ if(val('ch2'))L.push('THE WHY BENEATH MY ROLES',val('ch2'),'');
+ return L.join('\n').trim();
+}
+function allText(){const L=['MY IKIGAI WEEK: EVERY ANSWER',''];DAYS.forEach(D=>{const ids=dayQ(D.n).filter(val);if(!ids.length)return;L.push('— Day '+D.n+': '+D.t+' —');ids.forEach(id=>{L.push(val(id));if((S.d[id]||'').trim())L.push('  Deeper: '+S.d[id].trim());L.push('')})});return L.join('\n')}
+function standalone(){const nm=(S.name||'').trim();
+ return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${nm?esc(nm)+'’s ikigai plan':'My ikigai plan'}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>:root{--bg:#fff;--soft:#eef1f8;--ink:#1a2140;--mute:#555d78;--ai:#22397a;--shu:#cf3f28;--line:#d6dcea;--c1:#d64933;--c2:#2b4c9b;--c3:#c8962e;--c4:#7a4e8a}*{box-sizing:border-box}body{margin:0;padding:28px max(5vw,16px);background:#fff;color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif}.pt{max-width:820px;margin:0 auto}h3{font-family:"Shippori Mincho",Georgia,serif;line-height:1.1}p{margin:0 0 1em}.src{font-size:13px;color:var(--mute)}
+.bar{max-width:820px;margin:0 auto 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:10px 22px;border-radius:999px;border:0;background:var(--ai);color:#fff;cursor:pointer}
+${PCSS}
+@page{margin:14mm}
+@media print{.bar{display:none}body{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pt h3{break-after:avoid}.pt .plan>div,.pt .cc,.pt .rm,.pt .wh>div{break-inside:avoid}.pt .brk{break-before:page;border:0}}</style></head><body><div class="bar"><button onclick="window.print()">Print or save as PDF</button><span class="src">Page one is your plan. The fuller picture follows.</span></div>${planHTML()}</body></html>`}
+
+function planView(){const n=done(allQ);
+ return `<section class="stage"><div class="eyebrow">After your week</div><h2>Your ikigai plan</h2><p class="intro">Everything you wrote, turned into one page to act on and a fuller picture to re-read. It updates whenever you change an answer.</p>
+ ${S.done[7]?'':`<div class="note" style="margin-bottom:22px">${n<10?'Your plan fills in as you work through the week. It is mostly empty for now.':'Your plan is still filling in. Day 7 is where the 90-day plan gets written.'}</div>`}
+ <label for="nm" style="display:block;font-weight:700;margin-bottom:6px">Your name, for the top of the page</label>
+ <input type="text" id="nm" data-name="1" value="${esc(S.name||'')}" placeholder="Optional" autocomplete="given-name" style="max-width:360px;margin-bottom:24px">
+ <div id="pt">${planHTML()}</div>
+ <h3 style="margin-top:40px">Print it, keep it, share it</h3>
+ <div class="row"><button class="pri" id="printPt">Print or save as PDF</button><button id="savePt">Download my plan</button><button id="copyPt">Copy my plan</button><button id="copyAll">Copy every answer</button></div>
+ <div class="saved" id="copyMsg" aria-live="polite"></div>
+ <p class="src">Printing gives you page one as your plan and the fuller picture after it. "Copy my plan" gives a clean text version to paste into a note, text or email, ready to print from there.</p>
+ <h3 style="margin-top:36px">Questions to talk through together</h3><p>Best over dinner, by a fire or on a dock, with phones away.</p>
+ <ul>${TALK.map(t=>`<li style="margin-bottom:8px">${esc(t)}</li>`).join('')}</ul>
+ <h3 style="margin-top:32px">Come back to it</h3><p>Your ikigai shifts with your seasons. Walk through the week again in six months and compare.</p>
+ <button id="clearBtn">Clear my answers</button><div class="confirm" id="confirm"><span>Erase everything on this device?</span><button class="pri" id="clearYes">Yes, erase</button><button id="clearNo">Keep them</button></div></section>`}
+
+/* ---------- venn + nav ---------- */
+function venn(){
+ const v=document.getElementById('venn');const pos=[[200,128],[128,200],[272,200],[200,272]],lab=[[200,58],[46,204],[354,204],[200,352]],names=[['What you','love'],['Good','at'],['World','needs'],['Sustains','you']];
+ const all=CIRCLES.every(c=>done(c.qs.map(q=>q[0])));
+ let h=CIRCLES.map((c,i)=>{const n=done(c.qs.map(q=>q[0]));return `<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="104" fill="${c.col}" fill-opacity="${(.1+.2*n).toFixed(2)}" stroke="${c.col}" stroke-width="2"/>`}).join('');
+ h+=CIRCLES.map((c,i)=>{const n=done(c.qs.map(q=>q[0]));return `<text x="${lab[i][0]}" y="${lab[i][1]-8}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${names[i][0]}</text><text x="${lab[i][0]}" y="${lab[i][1]+10}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${names[i][1]}</text><text x="${lab[i][0]}" y="${lab[i][1]+28}" text-anchor="middle" font-size="12" fill="var(--mute)">${n}/3</text>`}).join('');
+ h+=[['passion',150,150],['mission',250,150],['profession',150,252],['vocation',250,252]].map(o=>`<text x="${o[1]}" y="${o[2]}" text-anchor="middle" font-size="12" font-style="italic" fill="var(--mute)">${o[0]}</text>`).join('');
+ h+=`<circle cx="200" cy="200" r="30" fill="${all?'var(--shu)':'var(--bg)'}" stroke="var(--shu)" stroke-width="2"/><text x="200" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="${all?'#fff':'var(--shu)'}">ikigai</text>`;
+ v.innerHTML=h;
+ const c=curDay(),b=document.getElementById('startBtn');
+ b.textContent=!S.start?'Begin':c>7?'See my plan':`Continue with Day ${c}`;
+ document.getElementById('prog').textContent=!S.start?'Seven days, about 15 to 25 minutes each.':c>7?'Your week is complete.':`${Object.keys(S.done).length} of 7 days complete.${c<=7&&c<=avail()?' Day '+c+' is ready for you.':''}`;
+}
+function nav(h){const a=avail();document.getElementById('navIn').innerHTML=NAV.map(([k,n])=>{const d=+(k.match(/\d+/)||[0])[0];const cls=[d&&S.done[d]?'done':'',d&&!S.done[d]&&S.start&&d===Math.min(curDay(),a)?'today':''].filter(Boolean).join(' ');return `<a href="#${k}" class="${cls}" ${k===h?'aria-current="page"':''}>${n}</a>`}).join('');
+ const cur=document.querySelector('#nav a[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'})}
+
+/* ---------- render ---------- */
+let timers={},pt=null;
+const DL={save:({filename,data})=>{const type=filename.endsWith('.ics')?'text/calendar':'text/html';const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};
+function render(){
+ let h=(location.hash||'').slice(1);if(h==='share'||h==='portrait')h='plan';
+ const m=h.match(/^day([1-7])$/);if(!m&&h!=='plan')h='welcome';
+ if(m&&+m[1]===1&&!S.start){S.start=S.rem.date&&dparse(S.rem.date)<=today()?S.rem.date:dstr(new Date());save()}
+ nav(h);document.getElementById('view').innerHTML=h==='welcome'?welcome():h==='plan'?planView():dayView(+m[1]);venn();
+}
+function refreshRem(){const a=document.getElementById('gcal');if(a)a.href=gcal()}
+
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.name){S.name=t.value;save();const p=document.getElementById('pt');if(p)p.innerHTML=planHTML();return}
+ if(t.dataset.rem){S.rem[t.dataset.rem]=t.value;save();refreshRem();return}
+ if(t.dataset.wheel){const [k,f]=t.dataset.wheel.split(':');S[k][f]=+t.value;save();document.getElementById('o-'+k+'-'+f).textContent=t.value;return}
+ const id=t.dataset.id||t.dataset.did;if(!id)return;
+ (t.dataset.id?S.a:S.d)[id]=t.value;save();
+ const sv=document.getElementById('sv-'+id);if(sv){sv.textContent='Saved';clearTimeout(timers[id]);timers[id]=setTimeout(()=>sv.textContent='',1400)}
+ if(t.dataset.id&&CH_IDS.includes(id))venn();
+});
+async function copy(text){const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(text);m.textContent='Copied. Paste it anywhere.'}catch(e){m.textContent='Copy was blocked here. Try again, or use "Save printable page."'}}
+function dl(name,data,msgId,ok){const m=document.getElementById(msgId);if(!DL){m.textContent='Saving files isn’t available here.';return}
+ Promise.resolve().then(()=>DL.save({filename:name,data})).then(()=>{m.textContent=ok}).catch(()=>{m.textContent='The save did not go through.'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+ if(ds.lens){S.lens=S.lens===ds.lens?'':ds.lens;save();document.querySelectorAll('[data-lens]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lens===S.lens));return}
+ if(ds.rate){const [k,f,n]=ds.rate.split(':');S.r[k]=S.r[k]||{};S.r[k][f]=+n;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(ds.mood){const [d,w]=ds.mood.split(':');const a=S.m[d]=S.m[d]||[];const i=a.indexOf(w);if(i>=0)a.splice(i,1);else{if(a.length>=3)a.shift();a.push(w)}save();document.querySelectorAll(`[data-mood^="${d}:"]`).forEach(x=>x.setAttribute('aria-pressed',a.includes(x.dataset.mood.split(':')[1])));return}
+ if(ds.val){const i=S.v.indexOf(ds.val);if(i>=0)S.v.splice(i,1);else if(S.v.length<5)S.v.push(ds.val);save();document.querySelectorAll('[data-val]').forEach(x=>x.setAttribute('aria-pressed',S.v.includes(x.dataset.val)));document.getElementById('vc').textContent=S.v.length+'/5 chosen';return}
+ if(ds.pause){if(pt){clearInterval(pt);pt=null;b.textContent='One minute of stillness';b.classList.remove('on');return}let s=60;b.classList.add('on');b.textContent='Be still · 60';pt=setInterval(()=>{s--;if(s<=0){clearInterval(pt);pt=null;b.classList.remove('on');b.textContent='When you’re ready, begin';return}b.textContent='Be still · '+s},1000);return}
+ if(ds.open){b.hidden=true;const p=document.getElementById('dp-'+ds.open);p.hidden=false;p.querySelector('textarea').focus();return}
+ if(ds.early){S.early[ds.early]=true;save();render();return}
+ if(ds.finish){const d=+ds.finish;S.done[d]=dstr(new Date());if(!S.start)S.start=S.done[d];save();location.hash=d<7?'day'+d:'plan';if(d<7)render();return}
+ if(ds.go){location.hash=ds.go;return}
+ if(b.id==='startBtn'){const c=curDay();location.hash=!S.start?'welcome':c>7?'plan':'day'+c;document.getElementById('nav').scrollIntoView();return}
+ if(b.id==='icsBtn')return dl('Ikigai week reminders.ics',ics(),'remMsg','Saved. Open the file to add seven daily reminders to your calendar.');
+ if(b.id==='savePt'){const nm=(S.name||'').trim().replace(/[^A-Za-z0-9 _-]/g,'').trim();return dl((nm?nm+' ikigai plan':'My ikigai plan')+'.html',standalone(),'copyMsg','Saved. Open the file and tap "Print or save as PDF."')}
+ if(b.id==='printPt'){window.print();return}
+ if(b.id==='copyPt')return copy(planText());
+ if(b.id==='copyAll')return copy(allText());
+ if(b.id==='clearBtn')return document.getElementById('confirm').classList.add('on');
+ if(b.id==='clearNo')return document.getElementById('confirm').classList.remove('on');
+ if(b.id==='clearYes'){S={a:{},d:{},r:{},done:{},early:{},m:{},w1:{},w2:{},rem:{},v:[]};save();location.hash='welcome';render()}
+});
+window.addEventListener('hashchange',()=>{if(pt){clearInterval(pt);pt=null}render();document.getElementById('nav').scrollIntoView()});
+render();
+}
+</script>
+</body>
+</html>
