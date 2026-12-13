@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikigai for kids</title>
+<meta name="description" content="A guided reflection for kids ages 6 to 18 on ikigai: what they love, what they're good at, how they can help, and what fills their cup. It adapts to each child's age and ends with a printable ikigai star or plan.">
+<meta property="og:title" content="Ikigai for kids">
+<meta property="og:description" content="A few short days to help kids name their feelings, find what lights them up, and make their own ikigai star.">
+<meta name="theme-color" content="#ef6c35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='18' r='13' fill='%23f26b5b'/%3E%3Ccircle cx='18' cy='32' r='13' fill='%234a7fe0'/%3E%3Ccircle cx='46' cy='32' r='13' fill='%23f6b93b'/%3E%3Ccircle cx='32' cy='46' r='13' fill='%234cb38a'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12162b);--soft:light-dark(#f1f5fd,#1c2240);--sky:light-dark(#e7f1ff,#18203f);--ink:light-dark(#1d2448,#eef0f8);--mute:light-dark(#566084,#aab2cc);--acc:light-dark(#d9541f,#ff8a57);--line:light-dark(#dbe2f0,#2c355a);--p1:#f26b5b;--p2:#4a7fe0;--p3:#f2a922;--p4:#3fa77d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+body.little{font-size:19px}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:900}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(26px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+button,.btn{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;padding:10px 22px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.printonly{display:none}
+@media print{.printonly{display:block}#hero,#nav,footer,.noprint,main .stage>:not(#pt){display:none!important}main.band{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pt .card,.pt .petal{break-inside:avoid}.pt .unshared{display:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--sky)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kanji{font-size:clamp(18px,2.6vw,22px);color:var(--acc);font-weight:700;margin-bottom:6px;letter-spacing:.06em}
+#hero h1{font-size:clamp(36px,6vw,56px)}
+#hero .lede{font-size:clamp(17px,2vw,19px);color:var(--mute)}
+#flower{width:100%;max-width:420px;justify-self:center;display:block}
+#flower text{font-family:"Zen Maru Gothic",sans-serif;font-weight:700}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#flower{max-width:320px}}
+</style>
+<header id="hero" class="band">
+  <div class="wrap">
+    <div>
+      <div class="kanji">生き甲斐 · ikigai for kids</div>
+      <h1 id="heroTitle">What makes you, you?</h1>
+      <p class="lede" id="heroLede">A few short days to notice what you love, what you're good at, how you can help, and what fills your cup. It changes with your age, from 6 to 18.</p>
+      <div class="row" id="heroBtns"></div>
+    </div>
+    <svg id="flower" viewBox="0 0 400 400" role="img" aria-label="An ikigai flower with four petals: what I love, what I'm good at, how I can help, what fills my cup."></svg>
+  </div>
+</header>
+
+<style>
+#nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;align-items:center}
+#nav a{flex:none;text-decoration:none;color:var(--mute);padding:8px 14px;border-radius:999px;font-size:15px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;border:2px solid transparent}
+#nav a.today{border-color:var(--acc);color:var(--acc)}
+#nav a.done::after{content:"✓";color:var(--acc)}
+#nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#nav a[aria-current=page]::after{color:var(--bg)}
+#nav .who{flex:none;font-weight:900;padding-right:8px;color:var(--ink)}
+.scroll{overflow-x:auto}
+</style>
+<nav id="nav" aria-label="Days"><div class="scroll" id="navIn"></div></nav>
+
+<style>
+main .wrap{max-width:820px}
+.stage h2{font-size:clamp(30px,5vw,44px)}
+.eyebrow{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:6px}
+.intro{color:var(--mute);font-size:18px}
+.q{padding:24px 0;border-top:1px solid var(--line)}
+.q h3{font-size:clamp(20px,2.6vw,24px);font-weight:700}
+body.little .q h3{font-size:clamp(23px,3vw,27px)}
+.q .hint{color:var(--mute);font-size:15px;margin:-4px 0 12px}
+textarea,input[type=text],input[type=number],input[type=date],input[type=time],input[type=password]{width:100%;font:16px/1.55 "Zen Maru Gothic",sans-serif;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:16px;padding:12px 16px;min-height:44px}
+textarea{min-height:100px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--acc);outline:none}
+.deeper{margin-top:10px}.deeper>button{border:0;padding:8px 0;color:var(--acc);background:none}
+.deeper .dq{font-weight:700;font-size:18px;margin:6px 0 10px;color:var(--acc)}
+.saved{font-size:13px;color:var(--mute);min-height:18px;margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-weight:500;font-size:16px;padding:8px 16px;border-width:2px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);margin-top:20px}
+.note{background:var(--soft);border-radius:16px;padding:14px 18px;font-size:16px;color:var(--mute);margin:14px 0}
+.sec{display:flex;align-items:center;gap:12px;margin:36px 0 6px}
+.sec .dot{width:22px;height:22px;border-radius:50%;flex:none}
+.sec h3{margin:0;font-size:clamp(22px,3vw,28px)}
+.sub{color:var(--mute);margin-bottom:8px}
+.calm{background:var(--sky);border-radius:24px;padding:20px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;margin:6px 0 10px}
+.calm .orb{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd59a,var(--acc));transform:scale(.6);transition:transform 4s ease-in-out}
+.calm p{margin:0 0 10px;font-weight:700;font-size:19px}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.faces button{flex-direction:column;border-radius:20px;padding:10px 4px;border:2px solid var(--line);font-size:15px;font-weight:700;gap:4px;height:auto}
+.faces button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--acc);border-width:3px}
+.faces svg{width:56px;height:56px}
+.mood{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.mood>div{border-radius:18px;padding:14px;background:color-mix(in srgb,var(--m) 16%,var(--bg))}
+.mood small{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.mood button{border-color:var(--m);font-weight:500;font-size:15px;padding:6px 14px}
+.mood button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.wheel>div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.2em;gap:12px;align-items:center;padding:6px 0}
+.wheel input{width:100%;accent-color:var(--acc);min-height:44px}
+.wheel output{font-weight:900;color:var(--acc);text-align:right}
+.mission{background:var(--acc);color:#fff;border-radius:24px;padding:clamp(20px,4vw,32px);margin:30px 0 12px}
+.mission small{display:block;font-weight:700;opacity:.9;margin-bottom:6px}
+.mission p{font-weight:900;font-size:clamp(21px,3.2vw,28px);line-height:1.25;margin:0}
+.grown{border:2px dashed var(--line);border-radius:20px;padding:16px 18px;margin:16px 0}
+.grown b{color:var(--acc)}
+.draw{background:var(--soft);border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:18px 0}
+.draw p{margin:0;font-weight:700;font-size:19px;flex:1 1 240px}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:14px 0}
+.kid{border-radius:22px;padding:18px;background:var(--bg);border:2px solid var(--line);display:flex;flex-direction:column;gap:6px;text-align:left;align-items:flex-start;height:auto}
+.kid b{font-size:22px}.kid span{font-size:14px;color:var(--mute);font-weight:500}
+.form{display:grid;gap:14px;max-width:520px}
+.form label{font-weight:700;display:block;margin-bottom:4px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+.steps3>div{background:var(--soft);border-radius:18px;padding:16px;font-size:15px}
+.steps3 b{display:block;font-size:18px;margin-bottom:4px}
+.trad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+.trad div{border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.trad small{display:block;color:var(--acc);font-weight:700;font-size:13px;margin-bottom:4px}
+.trad p{font-size:17px;margin:0 0 6px}.trad span{font-size:13px;color:var(--mute)}
+.help{background:color-mix(in srgb,var(--p1) 12%,var(--bg));border-radius:18px;padding:16px 18px;margin:16px 0}
+.lock{background:var(--soft);border-radius:22px;padding:26px}
+.confirm{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.confirm.on{display:flex}
+@media(max-width:640px){.mood,.trad,.steps3{grid-template-columns:minmax(0,1fr)}.faces{grid-template-columns:repeat(4,minmax(0,1fr))}.faces svg{width:44px;height:44px}.calm{grid-template-columns:70px minmax(0,1fr)}.calm .orb{width:64px;height:64px}.wheel>div{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2em}}
+</style>
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<style>
+footer{background:var(--soft);color:var(--mute);font-size:14px}
+footer p{max-width:none;margin:0 0 6px}
+footer a{color:var(--ink)}
+</style>
+<footer class="band"><div class="wrap"><p>Answers stay on this device and are never sent anywhere. This is a reflective activity for families, not counseling or therapy.</p><p><a href="#parents">Guide for parents</a> · <a href="../">The adult ikigai week</a></p></div></footer>
+
+<script>
+{
+const KEY='ikigai.kids.v1';
+const APP=location.origin+location.pathname;
+let DB={kids:[],cur:null};
+try{const r=localStorage.getItem(KEY);if(r)DB=Object.assign(DB,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dparse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const wk=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const today=()=>dparse(dstr(new Date()));
+const K=()=>DB.kids.find(k=>k.id===DB.cur)||null;
+const bandOf=age=>age<=8?'little':age<=12?'middle':'teen';
+let unlocked={};
+
+/* ---------- faces for little ones ---------- */
+const FACE={happy:['#f6b93b','M18 38 Q32 52 46 38','dot'],sad:['#6f9be6','M20 46 Q32 36 44 46','dot'],mad:['#ef6b5b','M20 46 Q32 40 44 46','mad'],scared:['#a88be0','O','wide'],excited:['#f39a3b','M16 36 Q32 58 48 36 Z','wide'],calm:['#55b88c','M22 40 Q32 46 42 40','closed'],tired:['#9aa6bf','M22 44 L42 44','half'],proud:['#f2c14e','M18 38 Q32 52 46 38','closed']};
+function face(n){const [c,m,e]=FACE[n];let eyes='';
+ if(e==='dot'||e==='mad')eyes='<circle cx="23" cy="26" r="3.5" fill="#1d2448"/><circle cx="41" cy="26" r="3.5" fill="#1d2448"/>';
+ if(e==='mad')eyes+='<path d="M16 17 L28 22 M48 17 L36 22" stroke="#1d2448" stroke-width="3" stroke-linecap="round"/>';
+ if(e==='wide')eyes='<circle cx="23" cy="26" r="5" fill="#fff" stroke="#1d2448" stroke-width="2"/><circle cx="41" cy="26" r="5" fill="#fff" stroke="#1d2448" stroke-width="2"/><circle cx="23" cy="27" r="2.4" fill="#1d2448"/><circle cx="41" cy="27" r="2.4" fill="#1d2448"/>';
+ if(e==='closed')eyes='<path d="M18 27 Q23 22 28 27 M36 27 Q41 22 46 27" stroke="#1d2448" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ if(e==='half')eyes='<path d="M18 27 L28 27 M36 27 L46 27" stroke="#1d2448" stroke-width="3" stroke-linecap="round"/>';
+ const mouth=m==='O'?'<ellipse cx="32" cy="44" rx="5" ry="6" fill="#1d2448"/>':`<path d="${m}" stroke="#1d2448" stroke-width="3.2" fill="${m.endsWith('Z')?'#1d2448':'none'}" stroke-linecap="round"/>`;
+ const tear=n==='sad'?'<path d="M44 31 Q47 37 44 39 Q41 37 44 31 Z" fill="#3b78d8"/>':'';
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${c}"/>${eyes}${mouth}${tear}</svg>`}
+
+/* ---------- shared content ---------- */
+const LENSES=[['christian','Christian'],['jewish','Jewish'],['muslim','Muslim'],['hindu','Hindu'],['buddhist','Buddhist'],['spiritual','Spiritual'],['secular','Secular'],['other','Another path or not sure']];
+const RELIG=['christian','jewish','muslim','hindu'];
+const KHINT={christian:'You might think about praying, church, or feeling God’s love.',jewish:'You might think about Shabbat, prayers, or holidays with family.',muslim:'You might think about prayer, Ramadan, or remembering Allah.',hindu:'You might think about puja, festivals, or prayers with family.',buddhist:'You might think about quiet sitting, kindness, or feeling still inside.',spiritual:'You might think about nature, music, the stars, or quiet moments.',secular:'You might think about nature, people you love, or feeling part of something big.'};
+const THINT={christian:'You might think of prayer, worship, scripture, youth group, or moments you sensed God near.',jewish:'You might think of Shabbat, prayer, study, the holidays, or tikkun olam, repairing the world.',muslim:'You might think of salah, Ramadan, the Qur’an, or moments of remembrance.',hindu:'You might think of puja, devotion, dharma, or festivals.',buddhist:'You might think of meditation, compassion, or moments of stillness.',spiritual:'You might think of nature, silence, music, art, or awe.',secular:'You might think of nature, science, art, the people you love, or the long human story.'};
+const TRAD=[
+ {l:['jewish','christian'],t:'Jewish and Christian scripture',q:'“To every thing there is a season, and a time to every purpose under the heaven.”',s:'Ecclesiastes 3:1 (King James Version)'},
+ {l:['muslim'],t:'Islam',q:'The Qur’an promises, twice in a row, that with hardship comes ease.',s:'Qur’an 94:5–6'},
+ {l:['hindu'],t:'Hindu',q:'Krishna teaches to do your best work and let go of worrying about the results.',s:'Bhagavad Gita 2:47'},
+ {l:['buddhist','spiritual'],t:'Buddhist and Japanese',q:'Mujō means everything changes. Holding on too tightly to how things were makes change harder.',s:'A core Buddhist teaching'},
+ {l:['secular','other'],t:'Psychology',q:'Every big change starts with an ending, passes through a confusing in-between, and only then becomes a new beginning.',s:'William Bridges, Transitions'}
+];
+const MOOD_M=[{n:'Bright and bouncy',c:'#e0a21b',w:['happy','excited','silly','proud']},{n:'Hot and fast',c:'#e0533f',w:['mad','worried','frustrated','embarrassed']},{n:'Calm and cozy',c:'#3f9e72',w:['calm','safe','grateful','relaxed']},{n:'Low and slow',c:'#3f72c4',w:['sad','tired','lonely','bored']}];
+const MOOD_T=[{n:'High energy, pleasant',c:'#d9971a',w:['excited','hopeful','proud','confident','motivated','joyful']},{n:'High energy, unpleasant',c:'#d64933',w:['anxious','frustrated','stressed','angry','overwhelmed','jealous']},{n:'Low energy, pleasant',c:'#3f8f66',w:['calm','content','grateful','peaceful','relieved','chill']},{n:'Low energy, unpleasant',c:'#3b6fb6',w:['tired','sad','lonely','left out','insecure','numb']}];
+const BODY=['My head','My tummy','My chest','My hands','All over','Not sure'];
+
+/* ---------- the three versions ---------- */
+const BANDS={
+little:{label:'Ages 6–8',name:'Little explorers',mins:'5 to 10 minutes',who:'Do it together. A grown-up reads each question out loud and types the answers. Kids talk, tap and draw.',
+ calm:{t:'Smell the flower, blow out the candle.',steps:[['Smell the flower…',4],['Blow out the candle…',5]],n:3},
+ petals:{love:['l_love','l_happy','l_alltime'],good:['l_good','l_learned','l_ask'],help:['l_help','l_fix'],cup:['l_cup','l_small']},
+ labels:['What I love','What I’m good at','How I can help','What fills my cup'],
+ days:[
+ {t:'All about me',teach:'Today is all about YOU. There are no wrong answers. Every answer is a good answer.',
+  items:[{t:'pick',id:'l_words',q:'Which words sound like you?',max:4,opts:['Kind','Funny','Brave','Curious','Creative','Sporty','Gentle','Loud','Quiet','Helpful','Silly','Smart'],other:1},
+   {t:'text',id:'l_proud',q:'What is something you did that made you feel proud?',hint:'Say it out loud. Your grown-up can type it.'},
+   {t:'text',id:'l_hard',q:'What has been a little bit hard lately?'},
+   {t:'text',id:'l_people',q:'Who are your favorite people?'},
+   {t:'draw',id:'l_draw1',q:'Draw a picture of yourself doing something you love.'}],
+  mission:'At dinner, tell your family one thing you’re proud of.',tip:'If your child says something is hard, resist fixing it. Try: "That sounds hard. Tell me more."'},
+ {t:'Things I love',teach:'In Japan there is a word, ikigai (ee-kee-guy). It means the things that make you happy to wake up in the morning. Let’s find yours!',
+  items:[{t:'pick',id:'l_love',q:'What do you love to do?',max:4,opts:['Play outside','Draw or make things','Sports','Music or dancing','Stories and books','Animals','Building','Games','Cooking','Pretend play','Being with friends','Helping'],other:1},
+   {t:'text',id:'l_happy',q:'What makes you smile so big your cheeks hurt?'},
+   {t:'text',id:'l_alltime',q:'If you could do anything all day long, what would you do?'},
+   {t:'text',id:'l_small',q:'What is a little thing that makes your day better?',hint:'Like a hug, a snack, a song or a pet.'}],
+  mission:'Find one thing today that makes you smile big, and tell a grown-up about it.',tip:'Notice which answers make your child light up as they say them. That energy is the clue.'},
+ {t:'Things I’m good at',teach:'Everybody has special gifts. And there is a magic word: YET. "I can’t ride a bike YET" means you’re still learning!',
+  items:[{t:'text',id:'l_good',q:'What are you really good at?'},
+   {t:'text',id:'l_ask',q:'What do people ask you to help with?'},
+   {t:'text',id:'l_learned',q:'What is something hard you learned how to do?'},
+   {t:'text',id:'l_yet',q:'What is something you can’t do… YET?'}],
+  mission:'Try something you’re not good at YET, and keep going for 5 more minutes.',tip:'Praise effort and strategies ("You kept trying!") more than talent ("You’re so smart").'},
+ {t:'Helping and big feelings',teach:'All feelings are okay, even the big ones. Feelings are like messengers. They tell us something matters.',
+  items:[{t:'text',id:'l_help',q:'How do you like to help other people?'},
+   {t:'text',id:'l_fix',q:'If you could fix one thing in the world, what would it be?'},
+   {t:'pick',id:'l_calm',q:'When you have big feelings, what helps you feel better?',max:5,opts:['A hug','Deep breaths','Quiet time','Talking to someone','Drawing','Moving my body','A favorite toy or blanket','Music','Being outside'],relig:'Praying',other:1},
+   {t:'text',id:'l_safe',q:'Who are the grown-ups you can always talk to?'},
+   {t:'text',id:'l_cup',q:'What makes you feel better when you’re tired or sad?'}],
+  mission:'Do one kind thing for someone today without being asked.',tip:'Kids who can name their safe grown-ups are more likely to come to them. Say out loud: "You can always tell me anything."'},
+ {t:'My ikigai star',teach:'You did it! Now let’s put it all together into your very own ikigai star.',
+  items:[{t:'text',id:'l_ik',q:'Finish the sentence: I am happiest when…'},
+   {t:'text',id:'l_gift',q:'My special gift to the world is…'},
+   {t:'spirit',id:'l_spirit',q:'When do you feel peaceful and loved?'},
+   {t:'text',id:'l_promise',q:'One thing I will do this week to do more of what I love:'},
+   {t:'draw',id:'l_draw2',q:'Draw your ikigai star on paper, and hang it up!'}],
+  mission:'Hang your ikigai star somewhere you’ll see it every day.',tip:'Write your note on their star page. Tell them what you see in them. Kids keep these words for years.'}
+ ]},
+middle:{label:'Ages 9–12',name:'Middle explorers',mins:'10 to 15 minutes',who:'Mostly on your own. At the end of each day there’s a short check-in question to talk about with a grown-up.',
+ calm:{t:'Breathe in for 4, out for 6. Three times.',steps:[['Breathe in…',4],['Breathe out slowly…',6]],n:3},
+ petals:{love:['m_love1','m_love2','m_lose'],good:['m_good1','m_good2'],help:['m_need1','m_need2'],cup:['m_cup']},
+ labels:['What I love','What I’m good at','How I can help','What fills my cup'],
+ wheel:[['school','School'],['friends','Friends'],['family','Family'],['fun','Fun and play'],['body','Body and sleep'],['inside','Feeling good inside']],wmax:5,
+ values:['Kindness','Honesty','Courage','Fun','Family','Friendship','Faith','Fairness','Creativity','Hard work','Learning','Adventure','Helping','Being myself','Nature','Teamwork'],vmax:3,
+ days:[
+ {t:'Where I am right now',teach:'Before we find your ikigai (ee-kee-guy), the Japanese word for what makes life worth living, let’s look at how life feels right now. Be honest. Nobody is grading this.',
+  items:[{t:'wheel',k:'w1',q:'How is each part of your life going?'},
+   {t:'pick',id:'m_words',q:'Pick up to five words that describe you.',max:5,opts:['Kind','Funny','Brave','Curious','Creative','Athletic','Thoughtful','Loyal','Quiet','Outgoing','Organized','Artsy','Determined','Caring','Smart','Goofy'],other:1},
+   {t:'text',id:'m_proud',q:'What are you proudest of from this year?',deep:'What did it take to do it?'},
+   {t:'text',id:'m_hard',q:'What’s been hard or disappointing lately?',deep:'Does anyone know about it?'},
+   {t:'text',id:'m_wish',q:'If you could change one thing about your life right now, what would it be?'}],
+  mission:'Notice when you feel most like yourself today.',talk:'Ask: "What’s one thing you wrote today that you’d like me to know?"'},
+ {t:'Joys and what matters to me',teach:'Ikigai is often found in small things: a favorite snack, a song, a game with a friend. And it’s connected to your values, the things that matter most to you.',
+  items:[{t:'text',id:'m_lose',q:'When do you lose track of time because you’re having so much fun?'},
+   {t:'text',id:'m_small',q:'What are three small things that made you happy this week?'},
+   {t:'values',q:'Pick the three values that matter most to you.'},
+   {t:'text',id:'m_val',q:'Which of your values do you show the most? Which would you like to show more?'}],
+  mission:'Catch a small happy moment today, and stop to really enjoy it.',talk:'Ask: "Which values did you pick? I want to guess one first."'},
+ {t:'What I love, what I’m good at',teach:'The things you love and the things you’re good at often overlap. Psychologists call it flow when you’re so into something that time disappears.',
+  items:[{t:'text',id:'m_love1',q:'What do you love doing so much you’d do it even with no prize?'},
+   {t:'text',id:'m_love2',q:'What could you talk about forever?'},
+   {t:'text',id:'m_good1',q:'What do friends or family say you’re good at?'},
+   {t:'text',id:'m_good2',q:'What did you get better at by practicing?',deep:'What kept you from giving up?'},
+   {t:'text',id:'m_yet',q:'What do you want to get better at? Finish this: "I can’t ___ yet."'}],
+  mission:'Practice something you’re working on for 10 minutes.',talk:'Tell them one strength you see in them that they didn’t write down.'},
+ {t:'Helping and what fills my cup',teach:'Ikigai includes giving something to the world, and also taking care of yourself so you have something to give.',
+  items:[{t:'text',id:'m_need1',q:'What problem in your school, your town or the world do you wish someone would fix?'},
+   {t:'text',id:'m_need2',q:'Who do you like helping, and how?'},
+   {t:'text',id:'m_job',q:'If you could have any job someday, what would it be? What would you love about it?'},
+   {t:'text',id:'m_cup',q:'What fills your cup back up when you’re tired or sad?'},
+   {t:'spirit',id:'m_spirit',q:'When do you feel peaceful, or part of something bigger than you?'}],
+  mission:'Do one kind thing for someone without being asked.',talk:'Ask: "What fills your cup? What fills mine, do you think?"'},
+ {t:'Big feelings and hard times',teach:'Every feeling is okay. Feelings are messages, not orders. When you name a feeling, it gets a little smaller and easier to handle.',
+  items:[{t:'text',id:'m_bigfeel',q:'Which feeling is the hardest for you to handle?',deep:'Where do you feel it in your body?'},
+   {t:'pick',id:'m_tools',q:'What helps when your feelings get big?',max:6,opts:['Deep breaths','Talking to someone','Being alone for a bit','Music','Exercise or sports','Drawing or writing','A hug','Being outside','A pet','Sleep'],relig:'Praying',other:1},
+   {t:'text',id:'m_hardtime',q:'Think about a hard time you got through. What helped?'},
+   {t:'text',id:'m_safe',q:'Who are your safe people, the ones you can tell anything?'},
+   {t:'help',q:'If something is really bothering you, or someone is hurting you, tell a grown-up you trust. You never have to handle it alone.'}],
+  mission:'Tell one of your safe people how your day really went.',talk:'Ask gently: "Is there anything big you’ve been carrying that you want help with?" Then just listen.'},
+ {t:'My ikigai and my plan',teach:'Time to put it together! First, rate your life again, the same way you did on Day 1.',
+  items:[{t:'wheel',k:'w2',q:'How is each part of your life going now?'},
+   {t:'text',id:'m_ik',q:'I feel most like me when…'},
+   {t:'text',id:'m_gift',q:'My gift to the world is…'},
+   {t:'text',id:'m_goal',q:'One goal for the next month that brings me closer to my ikigai:'},
+   {t:'text',id:'m_stop',q:'What might get in the way?'},
+   {t:'text',id:'m_ifthen',q:'My plan: "If ___ happens, then I will ___."'},
+   {t:'text',id:'m_who',q:'Which grown-up will I share my ikigai star with?'}],
+  mission:'Share your ikigai star with someone you love.',talk:'Write your note on their star page: what you see in them, and how proud you are.'}
+ ]},
+teen:{label:'Ages 13–18',name:'Teens',mins:'15 to 20 minutes',who:'This is yours. Your answers are private unless you choose to share them. You can add a lock code below.',
+ calm:{t:'Box breathing: in for 4, hold for 4, out for 4, hold for 4.',steps:[['Breathe in…',4],['Hold…',4],['Breathe out…',4],['Hold…',4]],n:3},
+ petals:{love:['t_love1','t_love2','t_love3'],good:['t_good1','t_good2','t_good3'],help:['t_need1','t_need2'],cup:['t_sus1','t_sus2']},
+ labels:['What you love','What you’re good at','What the world needs','What sustains you'],
+ wheel:[['school','School'],['friends','Friends'],['family','Family'],['body','Body and sleep'],['screens','Phone and screens'],['inner','Faith and inner life'],['fun','Fun and rest'],['future','Future and goals']],wmax:10,
+ values:['Faith','Family','Friendship','Honesty','Courage','Kindness','Creativity','Freedom','Fairness','Adventure','Achievement','Learning','Loyalty','Humor','Independence','Service','Health','Justice','Peace','Being real','Leadership','Growth','Fun','Community'],vmax:5,
+ days:[
+ {t:'Where I am now',teach:'Ikigai (生き甲斐) is a Japanese word for what makes life worth living. Before looking for yours, take an honest look at where you are right now. No one sees this unless you choose to show them.',
+  items:[{t:'wheel',k:'w1',q:'How satisfied are you with each part of your life?'},
+   {t:'text',id:'t_me1',q:'How would your best friend describe you?',deep:'How do you describe yourself on a bad day? Which is closer to true?'},
+   {t:'text',id:'t_wins',q:'What are your wins from this year, big or small?'},
+   {t:'text',id:'t_loss',q:'What’s been hard, disappointing or lost this year?',deep:'Have you let anyone know?'},
+   {t:'text',id:'t_pressure',q:'Where do you feel the most pressure right now, and where does it come from?',deep:'Which of those expectations are actually yours?'},
+   {t:'text',id:'t_ground',q:'Where are you growing, and where do you feel stuck?'}],
+  mission:'Notice when you feel most like yourself today, and who you’re with.'},
+ {t:'Joys and values',teach:'In Japan, ikigai is often small: a morning ritual, a hobby, time with friends. Values are your directions. Like heading west, you never arrive, but you always know if you’re facing it.',
+  items:[{t:'text',id:'t_flow',q:'When do you lose track of time?',deep:'What does that activity ask of you that the rest of life doesn’t?'},
+   {t:'text',id:'t_small',q:'What are three small moments from this week you’d want to keep?'},
+   {t:'text',id:'t_morning',q:'What makes you glad to get up on an ordinary day?'},
+   {t:'values',q:'Pick the five values that matter most to you, not the ones you think you should pick.'},
+   {t:'text',id:'t_val',q:'Which of your values are you living most, and which least?',deep:'What would living the quiet one a little more look like this week?'}],
+  mission:'Catch one small good moment today, and let it land for three breaths.'},
+ {t:'What I love, what I’m good at',teach:'Psychologist Mihaly Csikszentmihalyi called it flow: when skill meets challenge and time disappears. It often lives where what you love and what you’re good at overlap.',
+  items:[{t:'text',id:'t_love1',q:'What did you love as a kid that’s still alive in you?'},
+   {t:'text',id:'t_love2',q:'What could you talk about for an hour?'},
+   {t:'text',id:'t_love3',q:'If grades, money and other people’s opinions didn’t matter, how would you spend a Saturday?'},
+   {t:'text',id:'t_good1',q:'What do people come to you for?'},
+   {t:'text',id:'t_good2',q:'What skill did you build that once felt impossible?'},
+   {t:'text',id:'t_good3',q:'What feels easy to you but seems hard for others?',deep:'Are you undervaluing it because it comes easily?'}],
+  mission:'Notice when you lose track of time today, and what you were doing.'},
+ {t:'What the world needs, what sustains me',teach:'Meaning grows when you feel you matter to someone beyond yourself. And to keep giving, you need things that refill you.',
+  items:[{t:'text',id:'t_need1',q:'What makes you angry or sad about how things are?',hint:'Anger can point to what you care about.'},
+   {t:'text',id:'t_need2',q:'Whose life do you want to make better?'},
+   {t:'text',id:'t_paid',q:'What might people pay you for someday? Think skills and problems, not job titles.'},
+   {t:'text',id:'t_sus1',q:'What do you need to be at your best: sleep, people, alone time, movement?'},
+   {t:'text',id:'t_sus2',q:'What refills you when you’re drained?'}],
+  mission:'Notice who you helped today, even in a small way, and how it felt.'},
+ {t:'Who I am in different places',teach:'Most people act a little differently with friends, family, at school and online. That’s normal. The question is where you feel most real.',
+  items:[{t:'text',id:'t_real',q:'Where do you feel most like the real you: alone, with friends, with family, at school, online?',deep:'Where do you feel you have to perform?'},
+   {t:'text',id:'t_online',q:'Honestly, how does your phone and social media make you feel?',deep:'What would you change if no one would notice?'},
+   {t:'text',id:'t_energy',q:'Which part of your life gives you energy, and which drains it?'},
+   {t:'spirit',id:'t_spirit',q:'When do you feel connected to something bigger than yourself?'}],
+  mission:'Notice when you’re performing, and when you’re just being yourself.'},
+ {t:'Hard seasons and change',teach:'Growing up means a lot of change: friends, school, family, body, beliefs. Things that gave life meaning can shift. The goal isn’t to keep everything the same. It’s to find what’s underneath that can carry forward.',
+  items:[{t:'trad'},
+   {t:'text',id:'t_hard',q:'What’s the hardest thing you’ve been through? What got you through it?'},
+   {t:'text',id:'t_change',q:'What’s changing in your life right now?',deep:'What part of you is resisting it, and what is it protecting?'},
+   {t:'text',id:'t_keep',q:'What do you want to stay true about you, no matter what changes?'},
+   {t:'text',id:'t_tools',q:'What actually helps you when your feelings get big?'},
+   {t:'help',q:'If things ever feel like too much, you don’t have to carry it alone. Talk to someone you trust. In the US you can call or text 988, any time, for free.'}],
+  mission:'What are you holding too tightly? Try loosening your grip, even a little.'},
+ {t:'My ikigai and my plan',teach:'Insight fades without action. Psychologist Gabriele Oettingen found that dreaming alone can drain your energy, while pairing a wish with an honest look at the obstacle, then an if-then plan, works much better. It’s called WOOP: Wish, Outcome, Obstacle, Plan. First, rate your life again.',
+  items:[{t:'wheel',k:'w2',q:'How satisfied are you now?'},
+   {t:'text',id:'t_alive',q:'Finish this: I feel most alive when…'},
+   {t:'text',id:'t_ik',q:'In a sentence or two, my ikigai right now seems to be…'},
+   {t:'text',id:'t_wish',q:'Wish: over the next 30 days, what’s one thing that would bring your life closer to your ikigai?'},
+   {t:'text',id:'t_out',q:'Outcome: imagine it happened. What’s the best part?'},
+   {t:'text',id:'t_obs',q:'Obstacle: what inside you is most likely to get in the way?',hint:'A habit, a fear, a story you tell yourself.'},
+   {t:'text',id:'t_plan',q:'Plan: "If that obstacle shows up, then I will…"'},
+   {t:'text',id:'t_daily',q:'One small daily habit that protects your ikigai:'},
+   {t:'text',id:'t_share',q:'Who, if anyone, do you want to share this with?'}],
+  mission:'Who do you want to share this with, and what do you hope they understand about you?'}
+ ]}
+};
+
+/* ---------- helpers on the current kid ---------- */
+const B=k=>BANDS[k.band];
+const val=id=>{const k=K();return ((k&&k.a[id])||'').trim()};
+const picks=id=>{const k=K();return (k&&k.p[id])||[]};
+const ans=id=>[...picks(id),val(id+'_o')||val(id)].filter(Boolean).join(', ');
+const idsOf=day=>day.items.flatMap(i=>i.id?[i.id]:[]);
+const curDay=k=>{const n=B(k).days.length;for(let d=1;d<=n;d++)if(!k.done[d])return d;return n+1};
+const avail=k=>{if(!k.start)return 1;return Math.max(1,Math.min(B(k).days.length,Math.round((today()-dparse(k.start))/864e5)+1))};
+const isOpen=(k,d)=>d<=avail(k)||k.early[d]||k.done[d];
+function newKid(name,age){const id='k'+Date.now().toString(36);const k={id,name,age,band:bandOf(age),lens:'',a:{},d:{},p:{},m:{},b:{},w1:{},w2:{},v:[],done:{},early:{},drew:{},rem:{},share:{},note:'',lock:''};DB.kids.push(k);DB.cur=id;save();return k}
+
+/* ---------- pieces ---------- */
+function q(id,title,deep,hint){const k=K();const dv=k.d[id]||'';const open=!!dv.trim();
+ return `<div class="q"><h3>${esc(title)}</h3>${hint?`<p class="hint">${esc(hint)}</p>`:''}
+ <textarea id="t-${id}" data-id="${id}" aria-label="${esc(title)}" placeholder="${k.band==='little'?'Type what they say…':'Write anything. There are no wrong answers.'}">${esc(k.a[id]||'')}</textarea>
+ ${deep?`<div class="deeper"><button data-open="${id}" ${open?'hidden':''}>Go deeper →</button><div id="dp-${id}" ${open?'':'hidden'}><div class="dq">${esc(deep)}</div><textarea data-did="${id}" aria-label="${esc(deep)}">${esc(dv)}</textarea></div></div>`:''}
+ <div class="saved" id="sv-${id}"></div></div>`}
+function pick(it){const k=K();const sel=k.p[it.id]||[];let opts=[...it.opts];if(it.relig&&RELIG.includes(k.lens))opts.push(it.relig);
+ return `<div class="q"><h3>${esc(it.q)}</h3><p class="hint">Pick up to ${it.max}.</p><div class="chips">${opts.map(o=>`<button data-pick="${it.id}" data-o="${esc(o)}" data-max="${it.max}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('')}</div>
+ ${it.other?`<input type="text" style="margin-top:12px" data-id="${it.id}_o" aria-label="Something else" placeholder="Something else?" value="${esc(k.a[it.id+'_o']||'')}">`:''}<div class="saved" id="sv-${it.id}_o"></div></div>`}
+function wheel(key,title){const k=K(),b=B(k),W=k[key];return `<div class="sec"><span class="dot" style="background:var(--p2)"></span><h3>${esc(title)}</h3></div><p class="sub">${b.wmax===5?'1 is "not good at all," 5 is "awesome."':'1 is "really unsatisfied," 10 is "couldn’t be better."'} Move each slider.</p>
+ <div class="wheel">${b.wheel.map(([a,n])=>`<div><label for="${key}-${a}">${n}</label><input type="range" min="1" max="${b.wmax}" id="${key}-${a}" data-wheel="${key}:${a}" value="${W[a]||Math.ceil(b.wmax/2)}"><output id="o-${key}-${a}">${W[a]||'–'}</output></div>`).join('')}</div>`}
+function values(t){const k=K(),b=B(k);return `<div class="q"><h3>${esc(t)}</h3><p class="hint"><span id="vc">${k.v.length}/${b.vmax} chosen</span></p><div class="chips">${b.values.map(v=>`<button data-val="${esc(v)}" aria-pressed="${k.v.includes(v)}">${esc(v)}</button>`).join('')}</div></div>`}
+function feelings(d){const k=K();const sel=k.m[d]||[];
+ if(k.band==='little')return `<div class="sec"><span class="dot" style="background:var(--p3)"></span><h3>How do you feel today?</h3></div><p class="sub">Tap the faces that match. You can pick more than one.</p>
+  <div class="faces">${Object.keys(FACE).map(f=>`<button data-mood="${d}" data-w="${f}" aria-pressed="${sel.includes(f)}">${face(f)}${f}</button>`).join('')}</div>
+  <p class="sub" style="margin-top:16px">Where do you feel it in your body?</p><div class="chips">${BODY.map(x=>`<button data-body="${d}" data-w="${x}" aria-pressed="${(k.b[d]||[]).includes(x)}">${x}</button>`).join('')}</div>`;
+ const M=k.band==='teen'?MOOD_T:MOOD_M;
+ return `<div class="sec"><span class="dot" style="background:var(--p3)"></span><h3>${k.band==='teen'?'How are you arriving today?':'How are you feeling today?'}</h3></div><p class="sub">Pick up to three. Naming a feeling exactly helps you understand it${k.band==='teen'?' instead of being run by it':''}.</p>
+ <div class="mood">${M.map(g=>`<div style="--m:${g.c}"><small>${g.n}</small><div class="chips">${g.w.map(w=>`<button data-mood="${d}" data-w="${w}" aria-pressed="${sel.includes(w)}">${w}</button>`).join('')}</div></div>`).join('')}</div>`}
+function calm(){const c=B(K()).calm;return `<div class="calm"><div class="orb" id="orb"></div><div><p id="calmTxt">${esc(c.t)}</p><button id="calmBtn">Let’s breathe</button></div></div>`}
+function item(it){const k=K();
+ if(it.t==='text')return q(it.id,it.q,it.deep,it.hint);
+ if(it.t==='pick')return pick(it);
+ if(it.t==='wheel')return wheel(it.k,it.q);
+ if(it.t==='values')return values(it.q);
+ if(it.t==='draw')return `<div class="draw"><p>${esc(it.q)}</p><button data-drew="${it.id}" aria-pressed="${!!k.drew[it.id]}">${k.drew[it.id]?'I drew it!':'Mark when it’s drawn'}</button></div>`;
+ if(it.t==='help')return `<div class="help">${esc(it.q)}</div>`;
+ if(it.t==='spirit'){if(k.band!=='teen'&&!k.lens)return '';const h=(k.band==='teen'?THINT:KHINT)[k.lens]||'';return q(it.id,it.q,k.band==='teen'?'What do you believe those moments are telling you?':'',h)}
+ if(it.t==='trad'){const t=[...TRAD].sort((a,b)=>(b.l.includes(k.lens)?1:0)-(a.l.includes(k.lens)?1:0));return `<div class="trad">${t.map(x=>`<div><small>${esc(x.t)}${x.l.includes(k.lens)?' · your tradition':''}</small><p>${esc(x.q)}</p><span>${esc(x.s)}</span></div>`).join('')}</div>`}
+ return ''}
+
+/* ---------- reminders ---------- */
+const cal=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+function remTimes(k){const tm=(k.rem.time||'19:00').split(':').map(Number);const d=dparse(k.rem.date||k.start||dstr(new Date()));const s=new Date(d.getFullYear(),d.getMonth(),d.getDate(),tm[0],tm[1]);return [s,new Date(s.getTime()+15*6e4)]}
+function gcal(k){const [a,b]=remTimes(k),n=B(k).days.length,tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(k.name+'’s ikigai time')+'&dates='+cal(a)+'/'+cal(b)+'&details='+encodeURIComponent('Today’s ikigai reflection: '+APP)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY;COUNT='+n)+(tz?'&ctz='+encodeURIComponent(tz):'')}
+function ics(k){const [a,b]=remTimes(k),n=B(k).days.length,st=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ikigai kids//EN','BEGIN:VEVENT','UID:ikigai-kids-'+Date.now()+'@ikigai','DTSTAMP:'+st,'DTSTART:'+cal(a),'DTEND:'+cal(b),'RRULE:FREQ=DAILY;COUNT='+n,'SUMMARY:'+k.name.replace(/[,;]/g,' ')+'’s ikigai time','DESCRIPTION:Today’s ikigai reflection: '+APP,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Ikigai time','TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+
+/* ---------- views ---------- */
+function home(){
+ return `<section class="stage"><h2>Who’s exploring today?</h2>
+ ${DB.kids.length?`<div class="kids">${DB.kids.map(k=>{const b=BANDS[k.band],c=curDay(k),n=b.days.length;return `<button class="kid" data-kid="${k.id}"><b>${esc(k.name)}</b><span>${esc(b.name)} · ${c>n?'All done! See the star':'Day '+c+' of '+n}${k.lock?' · locked':''}</span></button>`}).join('')}</div>`:'<p class="intro">Add each child who will explore. Every child gets their own private space on this device.</p>'}
+ <div class="form" style="margin-top:22px"><h3 style="margin:0">Add an explorer</h3>
+ <div><label for="nkName">First name</label><input type="text" id="nkName" autocomplete="off"></div>
+ <div><label for="nkAge">Age (6 to 18)</label><input type="number" id="nkAge" min="6" max="18" inputmode="numeric"></div>
+ <div><button class="pri" id="addKid">Add explorer</button></div><div class="saved" id="addMsg" aria-live="polite"></div></div>
+ <h3 style="margin-top:40px">Three versions, one app</h3>
+ <div class="steps3">${Object.values(BANDS).map(b=>`<div><b>${b.label}</b>${b.days.length} days, ${b.mins} each. ${esc(b.who.split('.')[0])}.</div>`).join('')}</div>
+ <p><a href="#parents">Read the short guide for parents</a> before you start. It covers how to listen, how each version works, and what to do if a child shares something big.</p></section>`}
+
+function setup(){const k=K(),b=B(k);
+ return `<section class="stage"><div class="eyebrow">${esc(b.name)} · ${esc(b.label)}</div><h2>${k.band==='teen'?'Before you start, '+esc(k.name):'Welcome, '+esc(k.name)+'!'}</h2>
+ <p class="intro">${esc(b.who)}</p>
+ <p>${b.days.length} days, ${b.mins} a day. Each day starts with a calm breath and a feelings check-in, then a few questions, then a ${k.band==='teen'?'question to carry with you':'mission for the day'}.</p>
+ <div class="form"><div><label for="kName">Name</label><input type="text" id="kName" data-kf="name" value="${esc(k.name)}"></div>
+ <div><label for="kAge">Age</label><input type="number" id="kAge" data-kf="age" min="6" max="18" value="${k.age}"></div></div>
+ <h3 style="margin-top:30px">Version</h3><p class="sub">Set by age. Switch it if a different one fits better.</p>
+ <div class="chips">${Object.entries(BANDS).map(([key,x])=>`<button data-band="${key}" aria-pressed="${k.band===key}">${x.name} (${x.label})</button>`).join('')}</div>
+ <h3 style="margin-top:30px">Faith or tradition (optional)</h3><p class="sub">${k.band==='teen'?'Choose your own, or none. It adds a few words from your tradition and never takes anything away.':'A grown-up can pick one. It adds a gentle question about feeling peaceful and loved, in words that fit your family.'}</p>
+ <div class="chips">${LENSES.map(l=>`<button data-lens="${l[0]}" aria-pressed="${k.lens===l[0]}">${l[1]}</button>`).join('')}</div>
+ ${k.band==='teen'?`<h3 style="margin-top:30px">Lock code (optional)</h3><p class="sub">Four digits to keep siblings out of your answers on a shared device. It keeps out casual snooping, but it isn’t real security.</p><div class="row"><input type="password" id="lockSet" inputmode="numeric" maxlength="4" style="max-width:160px" placeholder="1234" value=""><button id="lockSave">${k.lock?'Change code':'Set code'}</button>${k.lock?'<button id="lockClear">Remove code</button>':''}</div><div class="saved" id="lockMsg" aria-live="polite"></div>`:''}
+ <h3 style="margin-top:30px">Daily reminder</h3><p class="sub">Pick a time that’s easy to protect, like right after dinner or before bed.</p>
+ <div class="form" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px"><div><label for="rDate">Start date</label><input type="date" id="rDate" data-rem="date" value="${esc(k.rem.date||k.start||dstr(new Date()))}"></div><div><label for="rTime">Time</label><input type="time" id="rTime" data-rem="time" value="${esc(k.rem.time||'19:00')}"></div></div>
+ <div class="row" style="margin-top:12px"><a class="btn" id="gcal" href="${esc(gcal(k))}" target="_blank" rel="noopener">Google Calendar</a><button id="icsBtn">iPhone or Outlook calendar</button></div>
+ <div class="pager"><button data-go="home">← All explorers</button><button class="pri" data-go="day1">Start Day 1 →</button></div></section>`}
+
+function dayView(d){const k=K(),b=B(k),D=b.days[d-1],n=b.days.length;
+ if(!isOpen(k,d)){const opens=addDays(dparse(k.start||dstr(new Date())),d-1);const c=Math.min(curDay(k),n);
+  return `<section class="stage"><div class="lock"><div class="eyebrow">Day ${d} · ${esc(D.t)}</div><h3>This day opens ${wk(opens)}</h3><p>${k.band==='teen'?'One day at a time gives each question room to sink in.':'Come back tomorrow for the next adventure! Doing one day at a time helps the ideas grow.'}</p><div class="row"><button class="pri" data-go="day${c}">Go to today</button><button data-early="${d}">Open it now anyway</button></div></div></section>`}
+ let h=`<section class="stage"><div class="eyebrow">Day ${d} of ${n} · ${esc(k.name)}</div><h2>${esc(D.t)}</h2>${calm()}`;
+ if(k.band==='teen'&&d>1)h+=q('n'+d,`Yesterday you carried: “${b.days[d-2].mission}” What did you notice?`,'','Even a sentence is enough.');
+ if(k.band==='middle'&&d>1)h+=q('n'+d,`Did you do yesterday’s mission? What happened?`,'',`Yesterday’s mission: ${b.days[d-2].mission}`);
+ if(k.band==='little'&&d>1)h+=`<div class="note"><b>Yesterday’s mission:</b> ${esc(b.days[d-2].mission)} Did you do it? Tell your grown-up what happened!</div>`;
+ h+=feelings(d)+`<p class="intro" style="margin-top:30px">${esc(D.teach)}</p>`+D.items.map(item).join('');
+ h+=`<div class="mission"><small>${k.band==='teen'?'Carry this with you today':'Today’s mission'}</small><p>${esc(D.mission)}</p></div>`;
+ if(D.tip)h+=`<div class="grown"><b>For the grown-up:</b> ${esc(D.tip)}</div>`;
+ if(D.talk)h+=`<div class="grown"><b>Grown-up check-in:</b> ${esc(D.talk)}</div>`;
+ const fin=k.done[d];
+ h+=`<div class="pager">${fin?`<span class="sub">Finished ${esc(wk(dparse(fin)))}.</span>`:`<button class="pri" data-finish="${d}">${d<n?(k.band==='little'?'We’re done for today!':'Done for today'):'Finish and see my '+(k.band==='teen'?'plan':'ikigai star')}</button>`}${d<n?`<button data-go="day${d+1}">Day ${d+1} →</button>`:`<button data-go="plan">${k.band==='teen'?'My plan':'My ikigai star'} →</button>`}</div>`;
+ return h+'</section>'}
+
+/* ---------- the output ---------- */
+const PCSS=`.pt .ph{background:var(--acc);color:#fff;border-radius:26px;padding:clamp(22px,5vw,44px);margin-bottom:22px}
+.pt .ph .who{font-size:15px;opacity:.9;margin-bottom:10px;font-weight:700}
+.pt .ph .st{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.2;margin:0}
+.pt .ph .sub2{font-size:18px;margin:12px 0 0;opacity:.95}
+.pt h3{font-size:clamp(22px,3vw,27px);margin:30px 0 10px}
+.pt .star{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;position:relative}
+.pt .petal{border-radius:26px;padding:18px 20px;min-height:130px;background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+.pt .petal b{display:block;color:var(--c);font-size:18px;margin-bottom:6px;filter:brightness(.8)}
+.pt .petal p{margin:0;font-size:17px}.pt .petal .em{color:var(--mute);font-style:italic}
+.pt .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:var(--bg);border:4px solid var(--acc);display:grid;place-items:center;text-align:center;font-weight:900;font-size:14px;line-height:1.15;padding:6px}
+.pt .card{background:var(--soft);border-radius:20px;padding:16px 18px;margin:10px 0}
+.pt .card small,.pt small.k{display:block;color:var(--acc);font-weight:700;font-size:13px;margin-bottom:4px}
+.pt .big{font-size:21px;font-weight:700;line-height:1.35}
+.pt .chips span{padding:6px 14px;border-radius:999px;background:var(--soft);font-weight:700}
+.pt .fw{display:flex;flex-wrap:wrap;gap:12px}.pt .fw div{text-align:center;font-size:13px;font-weight:700}.pt .fw svg{width:46px;height:46px;display:block;margin:0 auto 2px}
+.pt .mw>div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px;align-items:center}
+.pt .mw em{font-style:normal;display:inline-block;padding:2px 10px;border-radius:999px;margin:2px 4px 2px 0;color:#fff;font-size:14px}
+.pt .wh>div{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:4px 0;font-size:15px}
+.pt .wh .bb{display:grid;gap:3px}.pt .wh i{display:block;height:9px;border-radius:5px}
+.pt .wh span:last-child{color:var(--mute);text-align:right;font-size:14px}
+.pt .note2{border:3px dashed var(--acc);border-radius:22px;padding:18px 20px;margin-top:24px}
+.pt .note2 p{font-size:19px;margin:0;white-space:pre-wrap}
+.pt .shr{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:22px 0 6px}.pt .shr+div>h3{margin-top:4px}
+.pt .shr input{width:20px;height:20px;accent-color:var(--acc)}
+.pt .stamp{color:var(--mute);font-size:13px;margin-top:24px}
+@media(max-width:560px){.pt .center{display:none}.pt .wh>div{grid-template-columns:7em minmax(0,1fr) 3.6em}}`;
+{const st=document.createElement('style');st.textContent=PCSS;document.head.appendChild(st);}
+const PCOL=['var(--p1)','var(--p2)','var(--p3)','var(--p4)'];
+function petalText(key){const k=K();return B(k).petals[key].map(ans).filter(Boolean)}
+function planHTML(forFile){const k=K(),b=B(k),now=new Date(),teen=k.band==='teen';
+ const S=(key,title,body,def)=>{if(!body)return '';const on=k.share[key]??def;if(forFile&&teen&&!on)return '';if(forFile)return `${title?`<h3>${title}</h3>`:''}${body}`;return `${teen?`<label class="shr noprint"><input type="checkbox" data-share="${key}" ${on?'checked':''}> Include when I share or print</label>`:''}<div class="${teen&&!on?'unshared':''}">${title?`<h3>${title}</h3>`:''}${body}</div>`};
+ const star=`<div class="star">${['love','good','help','cup'].map((key,i)=>{const t=petalText(key);return `<div class="petal" style="--c:${PCOL[i]}"><b>${esc(b.labels[i])}</b>${t.length?t.map(x=>`<p>${esc(x)}</p>`).join(''):'<p class="em">Still growing…</p>'}</div>`}).join('')}<div class="center">${esc(k.name)}’s ikigai</div></div>`;
+ let lead,line2;
+ if(k.band==='little'){lead=val('l_ik')?'I am happiest when '+val('l_ik').replace(/^i am happiest when\s*/i,''):'My ikigai star';line2=val('l_gift')?'My special gift: '+val('l_gift'):''}
+ else if(k.band==='middle'){lead=val('m_ik')?'I feel most like me when '+val('m_ik').replace(/^i feel most like me when\s*/i,''):'My ikigai star';line2=val('m_gift')?'My gift to the world: '+val('m_gift'):''}
+ else{lead=val('t_ik')||'Your ikigai statement appears here after Day 7.';line2=val('t_alive')?'I feel most alive when '+val('t_alive').replace(/^i feel most alive when\s*/i,''):''}
+ let h=`<div class="pt">`+S('head','',`<div class="ph"><div class="who">${esc(k.name)} · age ${k.age} · ${fmt(now)}</div><p class="st">${esc(lead)}</p>${line2?`<p class="sub2">${esc(line2)}</p>`:''}</div>`,true);
+ h+=S('star',teen?'Your four circles':'My ikigai star',star,true);
+ if(k.band==='little'){
+  const w=ans('l_words');h+=S('words','Words that sound like me',w?`<div class="chips">${w.split(', ').map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'',true);
+  h+=S('promise','',val('l_promise')?`<div class="card"><small>My promise this week</small><div class="big">${esc(val('l_promise'))}</div></div>`:'',true);
+  h+=S('calm','',ans('l_calm')?`<div class="card"><small>When I have big feelings, this helps</small>${esc(ans('l_calm'))}</div>`:'',true);
+  h+=S('safe','',val('l_safe')?`<div class="card"><small>My safe grown-ups</small>${esc(val('l_safe'))}</div>`:'',true);
+  const days=Object.keys(k.m).filter(d=>k.m[d].length).sort();
+  h+=S('feel','My feelings this week',days.length?`<div class="fw">${days.flatMap(d=>k.m[d].map(f=>`<div>${face(f)}Day ${d}</div>`)).join('')}</div>`:'',true);
+ }else{
+  if(k.v.length)h+=S('values','What matters most to '+(teen?'me':'me'),`<div class="chips">${k.v.map(v=>`<span>${esc(v)}</span>`).join('')}</div>`,true);
+  const plan=k.band==='middle'?[['My goal for the next month',val('m_goal')],['What might get in the way',val('m_stop')],['My if-then plan',val('m_ifthen')],['I’ll share this with',val('m_who')]]:[['My 30-day wish',val('t_wish')],['The best part if it happens',val('t_out')],['What might get in the way',val('t_obs')],['My if-then plan',val('t_plan')],['Every day',val('t_daily')]];
+  const pb=plan.filter(x=>x[1]).map(x=>`<div class="card"><small>${x[0]}</small>${x[0].includes('if-then')?`<div class="big">${esc(x[1])}</div>`:esc(x[1])}</div>`).join('');
+  h+=S('plan',teen?'My plan':'My plan',pb,true);
+  if(Object.keys(k.w1).length){const two=Object.keys(k.w2).length;h+=S('wheel',teen?'Before and after':'How life feels, Day 1 and now',`<div class="wh">${b.wheel.map(([a,n])=>{const x=k.w1[a],y=k.w2[a];if(!x&&!y)return '';return `<div><span>${n}</span><span class="bb">${x?`<i style="width:${x/b.wmax*100}%;background:var(--mute);opacity:.5"></i>`:''}${y?`<i style="width:${y/b.wmax*100}%;background:var(--acc)"></i>`:''}</span><span>${x||'–'}${y?' → '+y:''}</span></div>`}).join('')}</div>${two?'<p class="sub" style="font-size:13px">Gray: Day 1. Orange: the last day.</p>':''}`,!teen)}
+  const tools=k.band==='middle'?ans('m_tools'):val('t_tools'),safe=k.band==='middle'?val('m_safe'):'';
+  h+=S('tools','',tools?`<div class="card"><small>When my feelings get big, this helps</small>${esc(tools)}</div>`:'',!teen);
+  h+=S('safe','',safe?`<div class="card"><small>My safe people</small>${esc(safe)}</div>`:'',true);
+  if(teen&&val('t_keep'))h+=S('keep','',`<div class="card"><small>What stays true about me, whatever changes</small>${esc(val('t_keep'))}</div>`,false);
+  const M=teen?MOOD_T:MOOD_M,days=Object.keys(k.m).filter(d=>k.m[d].length).sort();
+  h+=S('feel','My feelings, day by day',days.length?`<div class="mw">${days.map(d=>`<div><span>Day ${d}</span><span>${k.m[d].map(w=>{const g=M.find(g=>g.w.includes(w));return `<em style="background:${g?g.c:'#888'}">${esc(w)}</em>`}).join('')}</span></div>`).join('')}</div>`:'',false);
+ }
+ if(!forFile&&!teen)h+=`<div class="note2"><small class="k">A note from my grown-up</small><textarea class="noprint" data-kf="note" aria-label="A note from a grown-up" placeholder="Write what you see in ${esc(k.name)}: their gifts, their heart, how proud you are." style="margin-top:6px">${esc(k.note||'')}</textarea><p class="printonly" id="noteP">${esc(k.note||'')}</p></div>`;
+ else if(k.note)h+=S('note','',`<div class="note2"><small class="k">A note from ${teen?'someone who loves me':'my grown-up'}</small><p>${esc(k.note)}</p></div>`,true);
+ if(teen&&!forFile)h+=`<div class="note2 noprint"><small class="k">Want to hear what someone sees in you? (optional)</small><textarea data-kf="note" aria-label="A note from someone who loves you" placeholder="Hand your phone to a parent or friend and ask them to write what they see in you.">${esc(k.note||'')}</textarea></div>`;
+ return h+`<p class="stamp">Ikigai (生き甲斐): what makes life worth living.</p></div>`}
+function planText(){const k=K(),b=B(k),teen=k.band==='teen',on=(key,def)=>!teen||(k.share[key]??def);const L=[k.name+'’s ikigai · '+fmt(new Date()),''];
+ const lead=k.band==='little'?val('l_ik')&&'I am happiest when '+val('l_ik'):k.band==='middle'?val('m_ik')&&'I feel most like me when '+val('m_ik'):val('t_ik');if(lead)L.push(lead,'');
+ if(on('star',true))['love','good','help','cup'].forEach((key,i)=>{const t=petalText(key);if(t.length)L.push(b.labels[i].toUpperCase()+': '+t.join('; '))});L.push('');
+ if(k.v.length&&on('values',true))L.push('What matters most: '+k.v.join(', '),'');
+ const pl=k.band==='middle'?[['Goal',val('m_goal')],['If-then plan',val('m_ifthen')]]:k.band==='teen'?[['30-day wish',val('t_wish')],['If-then plan',val('t_plan')],['Every day',val('t_daily')]]:[['My promise',val('l_promise')]];
+ if(on('plan',true))pl.forEach(([a,x])=>{if(x)L.push(a+': '+x)});
+ if(k.note&&on('note',true))L.push('','A note: '+k.note);
+ return L.join('\n').trim()}
+function standalone(){const k=K();const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+ return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(k.name)}’s ikigai</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap"><style>${css}body{padding:24px max(5vw,16px)}.pt{max-width:820px;margin:0 auto}.bar{max-width:820px;margin:0 auto 16px}.bar button{background:#d9541f;color:#fff;border:0}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button onclick="window.print()">Print</button></div>${planHTML(true)}</body></html>`}
+function planView(){const k=K(),teen=k.band==='teen',n=B(k).days.length;
+ return `<section class="stage"><div class="eyebrow">${esc(k.name)}</div><h2>${teen?'Your ikigai plan':esc(k.name)+'’s ikigai star'}</h2>
+ <p class="intro">${teen?'Everything you wrote, on one page. Untick anything you want to keep private, and it won’t print or copy.':'Print it and hang it up where '+esc(k.name)+' will see it every day.'}</p>
+ ${k.done[n]?'':'<div class="note">This fills in as the days go by. Come back after the last day for the full picture.</div>'}
+ <div id="pt">${planHTML(false)}</div>
+ <div class="row noprint" style="margin-top:26px"><button class="pri" id="printPt">Print ${teen?'what I’m sharing':'my star'}</button><button id="savePt">Download</button><button id="copyPt">Copy as text</button></div>
+ <div class="saved" id="copyMsg" aria-live="polite"></div>
+ <div class="pager noprint"><button data-go="home">← All explorers</button><button data-go="setup">Settings</button></div>
+ <div class="noprint" style="margin-top:20px"><button id="clearBtn">Start ${esc(k.name)} over</button><button id="delBtn" style="margin-left:8px">Remove ${esc(k.name)}</button><div class="confirm" id="confirm"><span id="cfTxt"></span><button class="pri" id="cfYes">Yes</button><button id="cfNo">Cancel</button></div></div></section>`}
+
+function parents(){return `<section class="stage"><div class="eyebrow">For parents and grown-ups</div><h2>How to walk alongside your child</h2>
+ <p class="intro">Your job isn’t to get the right answers out of them. It’s to make it safe for them to say what’s true.</p>
+ <h3>The three versions</h3><div class="steps3">${Object.values(BANDS).map(b=>`<div><b>${b.label}</b>${b.days.length} days · ${b.mins}. ${esc(b.who)}</div>`).join('')}</div>
+ <h3>How to listen well</h3>
+ <ul><li><strong>Listen more than you talk.</strong> Let silences sit. Kids often say the real thing after a pause.</li><li><strong>Don’t correct or improve answers.</strong> "I’m good at video games" is a real answer. Ask what they like about it.</li><li><strong>Name and validate feelings.</strong> "It sounds like you felt left out. That makes sense." Validating isn’t agreeing; it’s understanding.</li><li><strong>Get curious, not worried.</strong> "Tell me more" goes further than advice.</li><li><strong>Share your own.</strong> Kids open up when you go first. If you’re doing the <a href="../">adult ikigai week</a>, tell them about it.</li><li><strong>Skipping is allowed.</strong> No question is required.</li></ul>
+ <h3>Emotion coaching</h3><p>Psychologist John Gottman’s research on emotion coaching describes five steps: notice your child’s feeling, see it as a chance to connect, listen and validate, help them name it, then solve problems together, with limits on behavior but not on feelings.</p>
+ <h3>Teens and privacy</h3><p>The teen version is private by design. Teens choose what to share and what to print. Invite, don’t demand: "I’d love to see your plan whenever you’re ready." Teens are far more honest when the space is truly theirs.</p>
+ <h3>When something big comes up</h3><div class="help"><p>If your child shares thoughts of hurting themselves, that someone is hurting them, or sadness or worry that won’t lift, stay calm, thank them for telling you, and take it seriously. Contact your pediatrician or school counselor.</p><p style="margin:0">In the US, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline), any time. In an emergency, call <strong>911</strong>.</p></div>
+ <h3>Practical notes</h3><ul><li>Answers are saved only in this browser on this device. Use the same device and browser all the way through.</li><li>Each child has their own profile. Teens can add a lock code to keep siblings out.</li><li>On the last day, print the star or plan and hang it somewhere visible.</li></ul>
+ <div class="pager"><span></span><button class="pri" data-go="home">Back to explorers</button></div></section>`}
+
+/* ---------- flower + nav ---------- */
+function flower(){const k=K();const pos=[[200,120],[120,200],[280,200],[200,280]];const lab=k?B(k).labels:BANDS.little.labels;
+ const fill=i=>{if(!k)return .55;const key=['love','good','help','cup'][i];const ids=B(k).petals[key];return (.18+.6*ids.filter(id=>ans(id)).length/ids.length).toFixed(2)};
+ const lines=t=>{const w=t.split(' ');const m=Math.ceil(w.length/2);return w.length>2?[w.slice(0,m).join(' '),w.slice(m).join(' ')]:[t]};
+ let h=pos.map((p,i)=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${i%3?95:80}" ry="${i%3?80:95}" fill="${PCOL[i]}" fill-opacity="${fill(i)}" stroke="${PCOL[i]}" stroke-width="3"/>`).join('');
+ const tp=[[200,88],[96,196],[304,196],[200,316]];
+ h+=tp.map((p,i)=>lines(lab[i]).map((ln,j,a)=>`<text x="${p[0]}" y="${p[1]+j*20-(a.length-1)*10}" text-anchor="middle" font-size="17" fill="var(--ink)">${esc(ln)}</text>`).join('')).join('');
+ h+=`<circle cx="200" cy="200" r="44" fill="var(--bg)" stroke="var(--acc)" stroke-width="4"/><text x="200" y="${k?196:206}" text-anchor="middle" font-size="${k?16:20}" font-weight="900" fill="var(--acc)">${k?esc(k.name.slice(0,9)):'ikigai'}</text>${k?'<text x="200" y="216" text-anchor="middle" font-size="13" fill="var(--mute)">ikigai</text>':''}`;
+ document.getElementById('flower').innerHTML=h}
+function hero(){const k=K(),t=document.getElementById('heroTitle'),l=document.getElementById('heroLede'),bt=document.getElementById('heroBtns');
+ if(!k){t.textContent='What makes you, you?';l.textContent='A few short days to notice what you love, what you’re good at, how you can help, and what fills your cup. It changes with your age, from 6 to 18.';bt.innerHTML=`<button class="pri" data-go="home">${DB.kids.length?'Choose an explorer':'Get started'}</button><a class="btn" href="#parents">For parents</a>`;return}
+ const b=B(k),c=curDay(k),n=b.days.length;t.textContent=k.band==='teen'?`${k.name}, what makes you, you?`:`Hi ${k.name}! What makes you, you?`;
+ l.textContent=`${b.name} · ${b.days.length} days, ${b.mins} each.`;bt.innerHTML=`<button class="pri" data-go="${c>n?'plan':'day'+c}">${c>n?(k.band==='teen'?'See my plan':'See my ikigai star'):(c===1&&!k.start?'Start Day 1':'Continue Day '+c)}</button><button data-go="home">Switch explorer</button>`}
+function nav(h){const k=K(),el=document.getElementById('navIn');
+ if(!k||h==='home'||h==='parents'){el.innerHTML=`<a href="#home" ${h==='home'?'aria-current="page"':''}>Explorers</a><a href="#parents" ${h==='parents'?'aria-current="page"':''}>For parents</a>`;return}
+ const b=B(k),n=b.days.length,c=Math.min(curDay(k),avail(k));
+ el.innerHTML=`<span class="who">${esc(k.name)}</span><a href="#setup" ${h==='setup'?'aria-current="page"':''}>Start</a>`+b.days.map((D,i)=>{const d=i+1;const cls=[k.done[d]?'done':'',!k.done[d]&&k.start&&d===c?'today':''].filter(Boolean).join(' ');return `<a href="#day${d}" class="${cls}" ${h==='day'+d?'aria-current="page"':''}>Day ${d}</a>`}).join('')+`<a href="#plan" ${h==='plan'?'aria-current="page"':''}>${k.band==='teen'?'My plan':'My star'}</a>`;
+ const cur=el.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'})}
+
+/* ---------- render ---------- */
+function render(){
+ let h=(location.hash||'').slice(1);const k=K();
+ document.body.className=k?k.band:'';
+ if(!h)h=k?'setup':'home';if(!k&&h!=='parents')h='home';
+ if(k&&k.lock&&!unlocked[k.id]&&h!=='home'&&h!=='parents'){nav('home');hero();flower();document.getElementById('view').innerHTML=`<section class="stage"><div class="lock"><h3>${esc(k.name)}’s space is locked</h3><p>Enter the four-digit code.</p><div class="row"><input type="password" id="lockIn" inputmode="numeric" maxlength="4" style="max-width:160px" aria-label="Lock code"><button class="pri" id="lockGo">Open</button><button data-go="home">Back</button></div><div class="saved" id="lockErr" aria-live="polite"></div></div></section>`;return}
+ const m=h.match(/^day(\d)$/);
+ if(k&&m){const d=+m[1];if(d<1||d>B(k).days.length)h='setup';else if(d===1&&!k.start){k.start=k.rem.date&&dparse(k.rem.date)<=today()?k.rem.date:dstr(new Date());save()}}
+ nav(h);hero();flower();
+ const v=document.getElementById('view');
+ v.innerHTML=h==='parents'?parents():h==='home'||!k?home():h==='setup'?setup():h==='plan'?planView():m?dayView(+m[1]):setup();
+}
+
+let timers={},breath=null;
+function stopBreath(){if(breath){clearTimeout(breath);breath=null}}
+function runBreath(btn){const c=B(K()).calm,orb=document.getElementById('orb'),tx=document.getElementById('calmTxt');let round=0,step=0;btn.disabled=true;
+ const go=()=>{if(!document.body.contains(orb))return;if(round>=c.n){tx.textContent=K().band==='little'?'Great breathing! You’re ready.':'Nice. You’re ready.';orb.style.transform='scale(.6)';btn.disabled=false;btn.textContent='Breathe again';return}
+  const [label,secs]=c.steps[step];tx.textContent=label;orb.style.transitionDuration=secs+'s';
+  if(/in|Smell/i.test(label)&&!/out|Blow/i.test(label))orb.style.transform='scale(1)';else if(/out|Blow/i.test(label))orb.style.transform='scale(.6)';
+  step++;if(step>=c.steps.length){step=0;round++}breath=setTimeout(go,secs*1000)};go()}
+
+document.addEventListener('input',e=>{const t=e.target,k=K();
+ if(t.dataset.kf&&k){let v=t.value;if(t.dataset.kf==='age'){v=Math.max(6,Math.min(18,parseInt(v)||k.age))}k[t.dataset.kf]=v;save();if(t.dataset.kf==='name'){hero();flower()}const p=document.getElementById('noteP');if(p&&t.dataset.kf==='note')p.textContent=v;return}
+ if(t.dataset.rem&&k){k.rem[t.dataset.rem]=t.value;save();const a=document.getElementById('gcal');if(a)a.href=gcal(k);return}
+ if(t.dataset.wheel&&k){const [w,a]=t.dataset.wheel.split(':');k[w][a]=+t.value;save();document.getElementById('o-'+w+'-'+a).textContent=t.value;return}
+ const id=t.dataset.id||t.dataset.did;if(!id||!k)return;(t.dataset.id?k.a:k.d)[id]=t.value;save();
+ const sv=document.getElementById('sv-'+id);if(sv){sv.textContent='Saved';clearTimeout(timers[id]);timers[id]=setTimeout(()=>sv.textContent='',1300)}
+ flower()});
+document.addEventListener('change',e=>{const t=e.target,k=K();if(t.dataset.share&&k){k.share[t.dataset.share]=t.checked;save();const box=t.closest('label').nextElementSibling;if(box)box.classList.toggle('unshared',!t.checked)}});
+async function copy(text){const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(text);m.textContent='Copied.'}catch(e){m.textContent='Copy didn’t work here. Try Download instead.'}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset,k=K();
+ if(ds.go){if(location.hash==='#'+ds.go)render();else location.hash=ds.go;return}
+ if(ds.kid){DB.cur=ds.kid;save();const kk=K(),n=B(kk).days.length,c=curDay(kk);const tgt=!kk.start?'setup':c>n?'plan':'day'+c;if(location.hash==='#'+tgt)render();else location.hash=tgt;return}
+ if(b.id==='addKid'){const n=document.getElementById('nkName').value.trim(),a=parseInt(document.getElementById('nkAge').value);const m=document.getElementById('addMsg');if(!n){m.textContent='Add a first name.';return}if(!(a>=6&&a<=18)){m.textContent='Enter an age from 6 to 18.';return}newKid(n,a);location.hash='setup';return}
+ if(!k)return;
+ if(ds.pick){const sel=k.p[ds.pick]=k.p[ds.pick]||[];const o=ds.o,i=sel.indexOf(o);if(i>=0)sel.splice(i,1);else{if(sel.length>=+ds.max){sel.shift()}sel.push(o)}save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',sel.includes(x.dataset.o)));flower();return}
+ if(ds.mood){const sel=k.m[ds.mood]=k.m[ds.mood]||[];const i=sel.indexOf(ds.w);if(i>=0)sel.splice(i,1);else{if(sel.length>=3)sel.shift();sel.push(ds.w)}save();document.querySelectorAll(`[data-mood="${ds.mood}"]`).forEach(x=>x.setAttribute('aria-pressed',sel.includes(x.dataset.w)));return}
+ if(ds.body){const sel=k.b[ds.body]=k.b[ds.body]||[];const i=sel.indexOf(ds.w);if(i>=0)sel.splice(i,1);else sel.push(ds.w);save();b.setAttribute('aria-pressed',sel.includes(ds.w));return}
+ if(ds.val){const bb=B(k),i=k.v.indexOf(ds.val);if(i>=0)k.v.splice(i,1);else if(k.v.length<bb.vmax)k.v.push(ds.val);save();document.querySelectorAll('[data-val]').forEach(x=>x.setAttribute('aria-pressed',k.v.includes(x.dataset.val)));document.getElementById('vc').textContent=k.v.length+'/'+bb.vmax+' chosen';return}
+ if(ds.drew){k.drew[ds.drew]=!k.drew[ds.drew];save();b.setAttribute('aria-pressed',!!k.drew[ds.drew]);b.textContent=k.drew[ds.drew]?'I drew it!':'Mark when it’s drawn';return}
+ if(ds.lens){k.lens=k.lens===ds.lens?'':ds.lens;save();document.querySelectorAll('[data-lens]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lens===k.lens));return}
+ if(ds.band){k.band=ds.band;save();render();return}
+ if(ds.open){b.hidden=true;const p=document.getElementById('dp-'+ds.open);p.hidden=false;p.querySelector('textarea').focus();return}
+ if(ds.early){k.early[ds.early]=true;save();render();return}
+ if(ds.finish){const d=+ds.finish;k.done[d]=dstr(new Date());if(!k.start)k.start=k.done[d];save();if(d<B(k).days.length)render();else location.hash='plan';return}
+ if(b.id==='calmBtn'){stopBreath();runBreath(b);return}
+ if(b.id==='gcal')return;
+ if(b.id==='icsBtn'){download(k.name.replace(/[^A-Za-z0-9 _-]/g,'')+' ikigai reminders.ics',ics(k),'text/calendar');return}
+ if(b.id==='lockSave'){const v=document.getElementById('lockSet').value,m=document.getElementById('lockMsg');if(!/^\d{4}$/.test(v)){m.textContent='Use exactly four digits.';return}k.lock=v;unlocked[k.id]=true;save();m.textContent='Code set. You’ll need it to open your space next time.';return}
+ if(b.id==='lockClear'){k.lock='';save();render();return}
+ if(b.id==='lockGo'){const v=document.getElementById('lockIn').value;if(v===k.lock){unlocked[k.id]=true;render()}else document.getElementById('lockErr').textContent='That code doesn’t match.';return}
+ if(b.id==='printPt'){window.print();return}
+ if(b.id==='savePt'){download(k.name.replace(/[^A-Za-z0-9 _-]/g,'')+' ikigai.html',standalone(),'text/html');return}
+ if(b.id==='copyPt')return copy(planText());
+ if(b.id==='clearBtn'||b.id==='delBtn'){const c=document.getElementById('confirm');c.classList.add('on');c.dataset.act=b.id;document.getElementById('cfTxt').textContent=b.id==='clearBtn'?`Erase all of ${k.name}’s answers and start over?`:`Remove ${k.name} and all their answers from this device?`;return}
+ if(b.id==='cfNo'){document.getElementById('confirm').classList.remove('on');return}
+ if(b.id==='cfYes'){const act=document.getElementById('confirm').dataset.act;if(act==='clearBtn'){Object.assign(k,{a:{},d:{},p:{},m:{},b:{},w1:{},w2:{},v:[],done:{},early:{},drew:{},share:{},note:'',start:''});save();location.hash='setup'}else{DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();location.hash='home'}render();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lockIn')document.getElementById('lockGo').click()});
+window.addEventListener('hashchange',()=>{stopBreath();render();document.getElementById('nav').scrollIntoView()});
+render();
+}
+</script>
+</body>
+</html>
